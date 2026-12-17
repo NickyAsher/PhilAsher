@@ -25,6 +25,11 @@ const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+// The intro is built to play from the top of the page: on a refresh, don't let
+// the browser restore the old scroll position (unless a #section was linked).
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) window.scrollTo(0, 0);
+
 $('.year').textContent = new Date().getFullYear();
 
 /* ==========================================================================
@@ -376,6 +381,11 @@ function initMotion() {
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
   lenis.stop();
+  // Start at the top on a refresh. Lenis keeps its own idea of the scroll
+  // position, so reset it too, or it would glide back to the old spot later.
+  const toTop = () => !location.hash && lenis.scrollTo(0, { immediate: true, force: true });
+  toTop();
+  window.addEventListener('load', toTop, { once: true });
 
   $$('a[href^="#"]').forEach((a) =>
     a.addEventListener('click', (e) => {
@@ -411,7 +421,9 @@ function initMotion() {
   const counter = { v: 0 };
   const intro = gsap.timeline({ paused: true });
   intro
+    .add(toTop, 0)
     .to('.loader__tape', { scaleX: 1, duration: 1.4, ease: 'power3.inOut' }, 0)
+    .add(toTop, 1.4) // again just before the loader lifts, in case the browser restored late
     .to(counter, { v: 1000, duration: 1.4, ease: 'power3.inOut', onUpdate: () => (num.textContent = Math.round(counter.v)) }, 0)
     .to('.loader__inner', { opacity: 0, y: -20, duration: 0.4 }, '+=0.15')
     .to('.loader', { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '<0.1')
@@ -425,10 +437,10 @@ function initMotion() {
     .to(dimPaths, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', stagger: 0.1 }, '<0.3')
     .to('.hero__dims text', { opacity: 1, duration: 0.5, stagger: 0.08 }, '<0.4')
     .to('.hero__lede, .hero__scroll, .hero__caption, .nav', { opacity: 1, duration: 0.8, stagger: 0.1 }, '<')
-    // the pencil line slides in from the left, overshoots a touch, and settles
-    .add(() => wipe.to(wipe.rest + 0.06), '-=0.2')
-    .add(() => wipe.to(wipe.rest), '+=0.55')
+    // the pencil line glides in from the left and settles
+    .add(() => wipe.to(wipe.rest), '-=0.2')
     .add(() => {
+      toTop();
       lenis.start();
       initScroll();
       initNudge(wipe);
@@ -624,7 +636,11 @@ function initNavState() {
   const ruler = $('.ruler');
   const darkSections = $$('.hero, .building, .work, .contact');
   const links = $$('.nav__links a');
-  let lastY = window.scrollY;
+  const toTopBtn = $('.to-top');
+  toTopBtn.addEventListener('click', () => {
+    if (lenis) lenis.scrollTo(0, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
 
   const update = () => {
     const y = window.scrollY;
@@ -637,11 +653,8 @@ function initNavState() {
     nav.classList.toggle('is-dark', overDark);
     const heroBottom = $('.hero').getBoundingClientRect().bottom;
     ruler?.classList.toggle('is-dark', overDark || heroBottom > window.innerHeight / 2);
-    const goingDown = y > lastY + 4;
-    const goingUp = y < lastY - 4;
-    if (goingDown && y > window.innerHeight) nav.classList.add('is-hidden');
-    if (goingUp) nav.classList.remove('is-hidden');
-    lastY = y;
+    // back-to-top arrow once the hero is behind us
+    toTopBtn.classList.toggle('is-on', $('.about').getBoundingClientRect().top < window.innerHeight * 0.5);
 
     let current = null;
     links.forEach((a) => {

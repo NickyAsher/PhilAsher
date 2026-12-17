@@ -274,7 +274,7 @@ button { font: inherit; color: inherit; }
   color: var(--sawdust);
   box-shadow: 0 1px 0 rgba(241, 233, 218, 0.08);
 }
-.nav.is-hidden { transform: translateY(-100%); }
+/* the nav (and its Get in touch button) never hides */
 
 .nav__brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
 .stamp {
@@ -922,6 +922,25 @@ button { font: inherit; color: inherit; }
   .hero__knob { top: 24%; }
 }
 @media (prefers-reduced-motion: reduce) { .nudge { display: none; } }
+
+/* back-to-top arrow: same disc as the nudge, bottom right, clickable */
+.to-top {
+  position: fixed; right: clamp(1rem, 2.5vw, 1.75rem); bottom: 1.75rem; z-index: 95;
+  width: 52px; height: 52px; padding: 0; border: 0;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(247, 242, 232, 0.94); color: var(--pencil);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(24px);
+  transition: transform 0.6s var(--ease-out), opacity 0.4s, visibility 0s 0.6s;
+}
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; transition: transform 0.6s var(--ease-out), opacity 0.4s; }
+.to-top svg { width: 24px; height: 24px; transition: transform 0.4s var(--ease-out); }
+.to-top:hover svg, .to-top:focus-visible svg { transform: translateY(-4px); }
+.to-top:focus-visible { outline: 2px solid var(--pencil); outline-offset: 3px; }
+@media (max-width: 600px) { .to-top { width: 44px; height: 44px; bottom: 1rem; } .to-top svg { width: 20px; height: 20px; } }
 
 /* nothing decorative (tilted batten, parallax-scaled photos) may widen the page on phones */
 html, body { overflow-x: clip; }
