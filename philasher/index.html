@@ -56,91 +56,69 @@
     </header>
 
     <main id="main">
-      <!-- ═════════════ 00 · PLAN — blueprint hero ═════════════ -->
+      <!-- ═════════════ 00 · PLAN → BUILD: drawing wipes into the real job ═════════════ -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero__grid" aria-hidden="true"></div>
         <div class="hero__pin">
+          <div class="hero__stage" aria-hidden="true">
+            <img class="hero__photo" src="/img/hero-extension-photo.webp" alt="" width="1920" height="1440" fetchpriority="high" />
+            <div class="hero__sheet">
+              <div class="hero__grid"></div>
+              <img class="hero__drawing" src="/img/hero-extension-drawing.webp" alt="" width="1920" height="1440" />
+              <svg class="hero__dims" viewBox="0 0 1920 1440" preserveAspectRatio="xMidYMid slice">
+                <g class="dim">
+                  <path class="dim__cons" d="M880 640H1920 M1760 560V1300" />
+                </g>
+                <g class="dim">
+                  <path d="M905 1235H1735 M905 1215v40 M1735 1215v40" />
+                  <text x="1320" y="1205" text-anchor="middle">7 800</text>
+                </g>
+                <g class="dim">
+                  <path d="M1810 640V1210 M1790 640h40 M1790 1210h40" />
+                  <text x="1785" y="930" text-anchor="end">2 400</text>
+                </g>
+                <g class="dim">
+                  <path d="M1590 250 L1680 360 H1880" />
+                  <text x="1692" y="332">Roof light</text>
+                </g>
+                <g class="dim">
+                  <path d="M1355 300 L1440 450 H1660" />
+                  <text x="1452" y="422">Lead valley</text>
+                </g>
+                <g class="dim">
+                  <path d="M1180 900 L1260 1010 H1500" />
+                  <text x="1272" y="982">Facing brick</text>
+                </g>
+              </svg>
+            </div>
+            <div class="hero__scan"><span class="mono">Drawing</span><span class="mono">Built</span></div>
+          </div>
+          <div class="hero__shade" aria-hidden="true"></div>
+
           <div class="hero__meta mono" aria-hidden="true">
             <span>DWG No. PA-001</span>
-            <span>Elevation A · Scale 1:50</span>
-            <span>Lymm, Cheshire</span>
+            <span>Single-storey extension</span>
+            <span>Cheshire</span>
           </div>
 
-          <h1 class="hero__title" id="hero-title">
-            <span class="line"><span class="word">Built</span> <span class="word">to</span> <span class="word">last.</span></span>
-            <span class="line line--accent"><span class="word">Made</span> <span class="word">to</span> <span class="word">measure.</span></span>
-          </h1>
+          <div class="hero__content">
+            <h1 class="hero__title" id="hero-title">
+              <span class="line"><span class="word">Built</span> <span class="word">to</span> <span class="word">last.</span></span>
+              <span class="line line--accent"><span class="word">Made</span> <span class="word">to</span> <span class="word">measure.</span></span>
+            </h1>
+            <p class="hero__lede">
+              Building and joinery across Cheshire and South Manchester, from the first line on the
+              drawing to the final coat of finish.
+            </p>
+            <div class="hero__scroll mono" aria-hidden="true">
+              <span>Scroll to build it</span>
+              <span class="hero__scroll-line"></span>
+            </div>
+          </div>
 
-          <p class="hero__lede">
-            Building and joinery across Cheshire and South Manchester, from the first footing
-            to the final coat of finish.
+          <p class="hero__caption mono" aria-hidden="true">
+            <span class="hero__caption-a">Fig. 0: Elevation, as drawn</span>
+            <span class="hero__caption-b">Fig. 0: Single-storey extension, as built</span>
           </p>
-
-          <svg class="drawing" viewBox="0 0 800 540" role="img" aria-label="A technical drawing of a house which fills in with brick, tile and timber as you scroll">
-            <defs>
-              <pattern id="pat-brick" width="36" height="16" patternUnits="userSpaceOnUse">
-                <rect width="36" height="16" fill="#9c4a32" />
-                <rect x="0" y="0" width="17" height="7" fill="#a8543a" />
-                <rect x="19" y="8" width="17" height="7" fill="#8f4330" />
-                <path d="M0 7.5H36M0 15.5H36M18 0V7.5M0 8V16M36 8V16" stroke="#d8c6ad" stroke-width="1.2" />
-              </pattern>
-              <pattern id="pat-tile" width="22" height="12" patternUnits="userSpaceOnUse">
-                <rect width="22" height="12" fill="#3a3d43" />
-                <path d="M0 11.5H22M11 0V11.5" stroke="#26282c" stroke-width="1.4" />
-                <rect x="1" y="1" width="9" height="3" fill="#44484f" />
-              </pattern>
-              <filter id="f-grain" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves="3" seed="4" />
-                <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.33  0 0 0 0 0.16  0 0 0 0.9 0" />
-                <feComposite in2="SourceGraphic" operator="in" />
-                <feBlend in2="SourceGraphic" mode="multiply" />
-              </filter>
-            </defs>
-
-            <!-- materials (revealed on scroll) -->
-            <g class="fill">
-              <rect class="fill__wall" x="180" y="232" width="440" height="228" fill="url(#pat-brick)" />
-              <polygon class="fill__roof" points="148,236 400,72 652,236" fill="url(#pat-tile)" />
-              <rect class="fill__chimney" x="500" y="96" width="42" height="80" fill="url(#pat-brick)" />
-              <rect class="fill__glass" x="228" y="282" width="94" height="74" fill="#b9d3df" />
-              <rect class="fill__glass" x="478" y="282" width="94" height="74" fill="#b9d3df" />
-              <circle class="fill__glass" cx="400" cy="172" r="28" fill="#b9d3df" />
-              <g class="fill__door"><rect x="368" y="336" width="64" height="124" fill="#b0743c" /><path d="M376 344h48v46h-48z M376 406h48v46h-48z" fill="#9a6130" /><circle cx="422" cy="400" r="3" fill="#e9c33b" /></g>
-              <rect class="fill__ground" x="60" y="460" width="680" height="10" fill="#6f7d4a" />
-            </g>
-
-            <!-- line work (draws itself) -->
-            <g class="ink" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path class="ink__ground" d="M60 460H740" />
-              <path d="M180 460V232H620V460" />
-              <path d="M148 236L400 72L652 236" />
-              <path d="M500 176V96H542V148" />
-              <path d="M228 282h94v74h-94z M275 282v74 M228 319h94" />
-              <path d="M478 282h94v74h-94z M525 282v74 M478 319h94" />
-              <circle cx="400" cy="172" r="28" />
-              <path d="M368 460V336H432V460 M368 398H432 M420 400v8" />
-              <path class="ink__sill" d="M220 360h110 M470 360h110" />
-            </g>
-
-            <!-- construction + dimensions -->
-            <g class="dims" fill="none">
-              <path class="dims__cons" d="M400 40V500 M120 232H680" />
-              <path d="M180 500H620 M180 492v16 M620 492v16" />
-              <path d="M680 232V460 M672 232h16 M672 460h16" />
-              <path d="M210 236a40 40 0 0 0 -8 -16" />
-            </g>
-            <g class="dims__text mono">
-              <text x="400" y="526" text-anchor="middle">4 400</text>
-              <text x="700" y="350" text-anchor="start">2 300</text>
-              <text x="216" y="214">42°</text>
-              <text x="410" y="56">℄</text>
-            </g>
-          </svg>
-
-          <div class="hero__scroll mono" aria-hidden="true">
-            <span>Scroll to start the build</span>
-            <span class="hero__scroll-line"></span>
-          </div>
         </div>
       </section>
 
@@ -178,7 +156,7 @@
       <!-- ═════════════ Marquee batten ═════════════ -->
       <div class="batten" aria-hidden="true">
         <div class="batten__track">
-          <span>Kitchens</span><i>✕</i><span>Extensions</span><i>✕</i><span>Staircases</span><i>✕</i><span>Brickwork</span><i>✕</i><span>Driveways</span><i>✕</i><span>Fitted wardrobes</span><i>✕</i><span>Patios</span><i>✕</i><span>Bespoke joinery</span><i>✕</i>
+          <span>Kitchens</span><i class="screw"></i><span>Extensions</span><i class="screw"></i><span>Staircases</span><i class="screw"></i><span>Brickwork</span><i class="screw"></i><span>Driveways</span><i class="screw"></i><span>Fitted wardrobes</span><i class="screw"></i><span>Patios</span><i class="screw"></i><span>Bespoke joinery</span><i class="screw"></i>
         </div>
       </div>
 
@@ -286,8 +264,14 @@
             </header>
             <h2 class="display" id="work-title">Finished, signed off,<br />still standing.</h2>
           </div>
-          <div class="work__track" data-featured="pizza-oven,shepherds-hut,shaker-kitchen,oak-staircase,garden-room,cobbled-drive"></div>
-          <div class="work__progress" aria-hidden="true"><span></span></div>
+          <div class="work__track" tabindex="0" aria-label="Selected projects, scroll sideways" data-featured="pizza-oven,shepherds-hut,shaker-kitchen,oak-staircase,garden-room,cobbled-drive"></div>
+          <div class="work__foot">
+            <div class="work__progress" aria-hidden="true"><span></span></div>
+            <div class="work__nav">
+              <button class="work__arrow" type="button" data-dir="-1" aria-label="Previous project">←</button>
+              <button class="work__arrow" type="button" data-dir="1" aria-label="Next project">→</button>
+            </div>
+          </div>
         </div>
       </section>
 
