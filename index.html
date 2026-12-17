@@ -12,8 +12,8 @@
     <meta property="og:description" content="From the first footing to the final finish. Building and joinery across Cheshire and South Manchester." />
     <meta property="og:image" content="/img/shepherds-hut-1280.webp" />
     <meta property="og:type" content="website" />
-    <script type="module" crossorigin src="/assets/index-BU3jjKij.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-B2o7Lucz.css">
+    <script type="module" crossorigin src="/assets/index-Du7gAIr2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DmGI5-Xc.css">
   </head>
   <body class="is-loading">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -310,26 +310,65 @@
             <span class="chapter__rule"></span>
             <span class="chapter__name mono">Let's build</span>
           </header>
-          <h2 class="contact__title" id="contact-title">
-            <span class="line"><span class="word">Got</span> <span class="word">a</span> <span class="word">project</span></span>
-            <span class="line"><span class="word">in</span> <span class="word woodtext">mind?</span></span>
-          </h2>
-          <p class="contact__lede">
-            Tell Phil what you're planning (a repair, a kitchen, an extension, something
-            nobody's built before) and he'll come and take a look.
-          </p>
-          <div class="contact__actions">
-            <a class="btn btn--big magnetic" href="mailto:phil-asher@hotmail.co.uk?subject=Enquiry%20from%20philasher.co.uk">
-              <span>phil-asher@hotmail.co.uk</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" /></svg>
-            </a>
-            <button class="btn btn--ghost copy-email" type="button" data-email="phil-asher@hotmail.co.uk"><span>Copy email</span></button>
+          <div class="contact__grid">
+            <div class="contact__intro">
+            <h2 class="contact__title" id="contact-title">
+              <span class="line"><span class="word">Got</span> <span class="word">a</span> <span class="word">project</span></span>
+              <span class="line"><span class="word">in</span> <span class="word woodtext">mind?</span></span>
+            </h2>
+            <p class="contact__lede">
+              Tell Phil what you're planning (a repair, a kitchen, an extension, something
+              nobody's built before) and he'll come and take a look.
+            </p>
+            <dl class="contact__facts mono">
+              <div><dt>Based</dt><dd>Lymm, Cheshire</dd></div>
+              <div><dt>Area</dt><dd>Cheshire · South Manchester</dd></div>
+              <div><dt>Work</dt><dd>Building · Joinery</dd></div>
+            </dl>
+            </div>
+
+            <form class="enquiry" novalidate>
+              <fieldset class="enquiry__jobs">
+                <legend class="mono">What's the job?</legend>
+                <label><input type="radio" name="job" value="Building work" checked /><span>Building</span></label>
+                <label><input type="radio" name="job" value="Joinery" /><span>Joinery</span></label>
+                <label><input type="radio" name="job" value="Kitchen" /><span>Kitchen</span></label>
+                <label><input type="radio" name="job" value="Outdoor / landscaping" /><span>Outdoor</span></label>
+                <label><input type="radio" name="job" value="Something else" /><span>Other</span></label>
+              </fieldset>
+
+              <div class="enquiry__row">
+                <label class="field">
+                  <span class="field__label mono">Your name</span>
+                  <input name="name" type="text" autocomplete="name" required />
+                </label>
+                <label class="field">
+                  <span class="field__label mono">Phone <em>(optional)</em></span>
+                  <input name="phone" type="tel" autocomplete="tel" />
+                </label>
+              </div>
+              <label class="field">
+                <span class="field__label mono">Where's the job?</span>
+                <input name="where" type="text" placeholder="e.g. Lymm, Altrincham" autocomplete="address-level2" />
+              </label>
+              <label class="field">
+                <span class="field__label mono">Tell Phil about it</span>
+                <textarea name="message" rows="4" required placeholder="What you'd like doing, rough sizes, when you're hoping to start…"></textarea>
+              </label>
+
+              <div class="enquiry__foot">
+                <button class="btn btn--big btn--plane magnetic" type="submit">
+                  <span>Write the email</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+                </button>
+                <p class="enquiry__note">
+                  Or email
+                  <a href="mailto:phil-asher@hotmail.co.uk">phil-asher@hotmail.co.uk</a>
+                  <button class="copy-email" type="button" data-email="phil-asher@hotmail.co.uk">copy</button>
+                </p>
+              </div>
+            </form>
           </div>
-          <dl class="contact__facts mono">
-            <div><dt>Based</dt><dd>Lymm, Cheshire</dd></div>
-            <div><dt>Area</dt><dd>Cheshire · South Manchester</dd></div>
-            <div><dt>Work</dt><dd>Building · Joinery</dd></div>
-          </dl>
         </div>
       </section>
     </main>
