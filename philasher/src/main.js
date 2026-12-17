@@ -12,6 +12,7 @@ import Lenis from 'lenis';
 import projects from './projects.json';
 import { createLightbox } from './lightbox.js';
 import { createHeroWipe } from './hero.js';
+import { initPlaneButtons } from './plane-button.js';
 
 let heroWipe = null; // the hero's drawing/build wipe, shared by intro, scroll and drag
 import { srcset, bestSrc, CATEGORY_LABEL } from './images.js';
@@ -146,6 +147,48 @@ masonry.addEventListener('click', (e) => {
 });
 
 /* ==========================================================================
+   Enquiry form → mailto. No server: it opens the visitor's own email app
+   with the subject and body already written.
+   ========================================================================== */
+initPlaneButtons();
+const PHIL = 'phil-asher@hotmail.co.uk';
+const enquiry = $('.enquiry');
+enquiry.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(enquiry);
+  const v = (k) => String(f.get(k) || '').trim();
+
+  let ok = true;
+  for (const el of enquiry.querySelectorAll('[required]')) {
+    const bad = !el.value.trim();
+    el.closest('.field').classList.toggle('is-invalid', bad);
+    if (bad && ok) { el.focus(); ok = false; }
+  }
+  if (!ok) return;
+
+  const subject = `${v('job')} enquiry from ${v('name')}${v('where') ? ` (${v('where')})` : ''}`;
+  const body = [
+    'Hi Phil,',
+    '',
+    v('message').replace(/\r?\n/g, '\r\n'),
+    '',
+    v('name'),
+    v('phone') ? `Phone: ${v('phone')}` : null,
+    v('where') ? `Job location: ${v('where')}` : null,
+    '',
+    '(Sent via philasher.co.uk)',
+  ]
+    .filter((line) => line !== null)
+    .join('\r\n');
+
+  const url = `mailto:${PHIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (import.meta.env.DEV) enquiry.dataset.mailto = url; // lets the link be checked in dev
+  window.location.href = url;
+  showToast('Opening your email app…');
+});
+enquiry.addEventListener('input', (e) => e.target.closest('.field')?.classList.remove('is-invalid'));
+
+/* ==========================================================================
    Copy email + toast
    ========================================================================== */
 const toast = Object.assign(document.createElement('div'), { className: 'toast', role: 'status' });
@@ -274,7 +317,7 @@ if (reduced) {
 function initMotion() {
   // Smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 });
-  if (import.meta.env.DEV) window.__lenis = lenis;
+  if (import.meta.env.DEV) Object.assign(window, { __lenis: lenis, __gsap: gsap });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
