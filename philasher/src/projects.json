@@ -1,0 +1,276 @@
+[
+  {
+    "slug": "pizza-oven",
+    "title": "Brick pizza oven & outdoor kitchen",
+    "category": "outdoor",
+    "note": "Reclaimed red brick dome with a tiled flue, log store below and a built-in grill run.",
+    "width": 1040,
+    "height": 1446,
+    "widths": [
+      640,
+      1040
+    ],
+    "placeholder": "data:image/webp;base64,UklGRjIBAABXRUJQVlA4ICYBAACQBwCdASoYACEAPu1sq0+ppiOiKrgMATAdiWMAzF2y8ZQSds87vQJ2vGWcRzEAYz5s2souKOKyDCJf3vYHydrxwaOjVwAA/qDUEtAYIYtL4yhBdBDK09L8bu9sUJp5KNiHRfOVQe2fljVfU4uJCDIeJKbgg7IGGkq6X2RAEaPMfhZXtMyRpVBsyBAFC2xUbl+uP6SwLrEWEpHEkD/Z+uqVdn1Za/PYOzOlFcqWJmf3vCRBH8ocksu5vaUtjsjVDAJzy9IlPtTOU1oYfxo2XsL35ZDnWTbxRCyeAdp3wz0FNGIpcydhNH3TuG8hRPCtijC0uuJI6EqtB8EhXvLoyNvuXWhpDBMBbfiiNkk8h7RnphLIon7v3FAK9wWwT+4hbh+q5VjAAAA="
+  },
+  {
+    "slug": "shepherds-hut",
+    "title": "Shepherd's hut",
+    "category": "joinery",
+    "note": "Hardwood doors, windows and steps on a corrugated body with cast wheels.",
+    "width": 2016,
+    "height": 1512,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAwBQCdASoYABIAPu1sq1EppaOiqAqpMB2JZAC/Z68Ae+2fYOm/KFlcveMhf/T+mdQ0AADLN9p2mJIBvt4SHPBJ/jZM73ejOimLHMlgjQiSSAFFWWU9HJo+O7y9ASHLirO75i/FA+HWVBuHHEG5/+UvcXEdPIzQDWfBMd9CYcaEuiC9Y9DIJEQVVoh9jrcYwnjE5qE963R4oCY8lu9hU6kria6M1dUXOSJ+ZZ6J4s0XIsJwMyISIzMrZ4XMRFUPTjB+AAAA"
+  },
+  {
+    "slug": "shaker-kitchen",
+    "title": "Shaker kitchen",
+    "category": "kitchens",
+    "note": "Painted shaker units, tall larder wall and a herringbone oak floor.",
+    "width": 2048,
+    "height": 1152,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYwDE2B7HIULi4ww9u2Y3O6kmAADL855ajOKuVPwUQ9mhjL90oPOazLslieeC6/aR5vPITxu9YZGyYq7j0upQDrcZiSEhruXZXfA9TWY4yVAAAAA="
+  },
+  {
+    "slug": "herringbone-kitchen",
+    "title": "Herringbone oak floor",
+    "category": "kitchens",
+    "note": "Herringbone blocks laid through the kitchen and into the dining room.",
+    "width": 1152,
+    "height": 2048,
+    "widths": [
+      640,
+      1152
+    ],
+    "placeholder": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAACwBgCdASoYACsAPu1ysVOppqQipWgBMB2JYwDA3FDZCaRgMM12JKq6BPn5ZtITgOwdEcxDSj8KvMuz6S9aAAD+yN04baeUGsznQ/1OZhRr6ZAqS+KlYgUQUEqGSvzjvDuUB3q8Yt3KhGCQnrFFhSlC1fELpgf9SQIgHxdpLc2spaIG8oCEB7BIJiF4IcFJJOSZToWDjNRCMOWQhBI1QgAA0bZVKj4PNJhOnsvgjuH9lLFudIE40Hc6CTKWXgCZPAFYQG4idHaZwPyjytZfNmNyUpEWbLPLHPD7+vFgutf/ZR9oyLj6jsMUK76NQ177Ibm83AAA"
+  },
+  {
+    "slug": "oak-staircase",
+    "title": "Oak staircase",
+    "category": "joinery",
+    "note": "Oak newels and handrail with black metal spindles.",
+    "width": 1152,
+    "height": 2048,
+    "widths": [
+      640,
+      1152
+    ],
+    "placeholder": "data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAAAQBwCdASoYACsAPu1usVKppiSipWmZMB2JYwDHMmwB12sW2T+YERk4PGkN7X3XJcty7HMHyvPjsHgkDO06K/l3AAD+60RAMivM6b7HdNCObmlt23h8ZDXDgpys16w7e6QKeFVwmX9nTPf9uM297WqgN5+rH5iWeP/1GkNTLzib0tp+BsHKHn2btA2OFVrqzgs8a157pKhS06WGliJgEzO0Djz/238XWaP7ErC10LFm2lPtBEgc42Uyc8O+lA4CP9WHLZBaPUtb34l05cRzR6CIFI+04T9yIRmkh/4yNRDAX2FtfJ+lA7/cMRCbQkBTFuBBcIwoDG1wagAA"
+  },
+  {
+    "slug": "living-room",
+    "title": "Open-plan living room",
+    "category": "joinery",
+    "note": "Staircase, wide-plank oak flooring and a new opening onto the garden.",
+    "width": 1152,
+    "height": 2048,
+    "widths": [
+      640,
+      1152
+    ],
+    "placeholder": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAACwBgCdASoYACsAPu1uqlIppiOipWzJMB2JZQDBla+E/W4AsJDY/bfDDZ6pMQ8PDF3dXYjPSzh8agWVI0UtQAD+v1rRAtXiCcprKzn6FZoG27F0tv8SX26Z3G9goty7E5tYqAschVMnBtUj87eiv7bPI9AlozCtOXUKyw+UjMhFPXcnMAoUPijqmBP4SKvC1OEdtOtbQ/sAIOwadLEAjPowHpTI8Rja9Ykqc57mgktH2vbBRo/iVEBXwArVbBGtvsvMPtB9Gs/tP7aS9BPpFYudVBYWFVCWum8eCT56DbVRPWe0+1WYAhgWZqOhAAAA"
+  },
+  {
+    "slug": "walk-in-wardrobe",
+    "title": "Bespoke walk-in wardrobe",
+    "category": "joinery",
+    "note": "Stepped built-in storage with tongue-and-groove panelling and fitted drawers.",
+    "width": 1152,
+    "height": 1480,
+    "widths": [
+      640,
+      1152
+    ],
+    "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBQCdASoYAB8APt1cpk2opSOiN/qoARAbiWMAsOweiN8/GNW9r8oSvrjcl3tRbjh6oAD81vtTWTBFgKWnr9yv/sbvVNCnTBHs2lARqHDzhWHEKi41PvzOLqmE5I/AtnsDpR06saE/XIMR92qNUYL4730UoeiRu7CY2xo7Hkbxt1i1LHJmP73J4ts5BzlM/y4k59eM7DWtrupBd4Edko0ptvTUAKDj0TbQ66B5IAA="
+  },
+  {
+    "slug": "garden-room",
+    "title": "Garden room & pond",
+    "category": "outdoor",
+    "note": "Log-cabin garden room with a sandstone path and a stone-edged pond.",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBACdASoYABIAPu1sq1EppaOiqAqpMB2JYwC7Ef/l3Mk4OGK+BwqaQpv4DoLQ84AA/nWxJDu34x6/oo0lS5JQdnbyEGY1VuGKhOss9NfKEcsTj379riwg4p2vwM/dCDXrJVcyYNpwqgiyI/HxvnXTshDMAOsRSsLNA+gJOjExMN48V08vC5Z8FYTWCG+V8j+YQ86MCzOt60+QiK7Z82TtaZLiaJsEGGXsgRwb3VEAAA=="
+  },
+  {
+    "slug": "garden-path",
+    "title": "Sandstone path",
+    "category": "outdoor",
+    "note": "Riven sandstone laid along the garden room with a sleeper edge.",
+    "width": 1500,
+    "height": 2000,
+    "widths": [
+      640,
+      1280,
+      1500
+    ],
+    "placeholder": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAADwBQCdASoYACAAPu1sqlEppaOiqAqpMB2JQBZ0EEE1RbXpFMT8VnfgtdfeOpsFirnO+LWM34DmAAD+wES1Gw3en9CDNczO6AeBq5a/WUiLuCqzW/L72ALyz2tC1RQYEMubCr1XRCrBc4CaWH2WxBKdo8XCZgM66fcc24QBbXx6YpIEF4FrDTXfM9AhhMgg2zkZ3EoXl30Phe7N2jig6m8YOb7h2AXzQ0tAmeQXiQjMvPAcJd2GpqLS+3C3IsTaZWlU8a67kuJTWYjGQfKQ0FqLerzXaKmIX9umfuhg0hqjHWn73BkvTsuQtkoiqMGlhdinLJopKa2ndKKaCoAAAA=="
+  },
+  {
+    "slug": "sandstone-patio",
+    "title": "Sandstone patio & raised lawn",
+    "category": "outdoor",
+    "note": "Multi-tone sandstone with curved brick retaining walls and coping.",
+    "width": 2048,
+    "height": 1529,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASoYABIAPu1gq1AppKOisBgIATAdiWMAnQAQ36d2H3wMXHbBTsC6mhDEy1bAAP3EgsMVS+t8YTdqG4IE6xoKvxTSOCRZAiyzSjeRkvG8ovepFZbkNdDnAM6GiND7LR33YqIj+DL3YlevMMidZ+Q0bU4AdNFSGxdzHotGoJo9Iau8hvxDHa4WvSKLg8EmHgAA"
+  },
+  {
+    "slug": "cobbled-drive",
+    "title": "Cobbled driveway & gate",
+    "category": "building",
+    "note": "Tumbled setts, reclaimed brick piers and a five-bar gate.",
+    "width": 2016,
+    "height": 1512,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoYABIAPu1sqlGppaOiqAqpMB2JZQC/OBEc+dKXH+XRcR14rQ8QkxqM44AA/tDjKooH7V8lGGhzHFCUFDtchPE3ToFR3CSv+lgCfbim4HCHZ2zAjhyDmBnqw0t6r2dcNxvxM2dfGiHQNWboM+Os+4Z3ZpwIfGImpctQ46Vi9qsNDA2MVMhOgbiy1l+yxdMAbhsmIpyYignK4VAA"
+  },
+  {
+    "slug": "driveway-entrance",
+    "title": "Driveway entrance",
+    "category": "building",
+    "note": "Brick piers and a curved apron of setts out to the lane.",
+    "width": 2048,
+    "height": 1529,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABIAPu1qrlCppaQiqAqpMB2JZQDGQBBKbOLGCzGicjokAAD+8dKnzA4+cO509L467xtdpRD5dspWpohUzturaRLntya0MxZ8SYYg7r90El+nPLoeMlyLpeEUzkl97tV00VGfjoupXY+PmBIyHfp80OeuiQeVki47dv139octaKAA"
+  },
+  {
+    "slug": "extension",
+    "title": "Single-storey extension",
+    "category": "building",
+    "note": "Brick extension tied into the existing roof line.",
+    "width": 2016,
+    "height": 1512,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASoYABIAPu1eqU4ppKOiMBgMATAdiWMAE83g7Z78QGFBSKvBIxjaQAD+7etrwI9mI+NBoanDoCL+wRL292WYlRucHu+NNiUg7q2/dP5jXwZ7x2qCjO351S2FkvPqGocMa4DJkTHsBYfYiDAeGloIzPZ5m5bMJb9MAAA="
+  },
+  {
+    "slug": "dormer",
+    "title": "Clad dormer",
+    "category": "building",
+    "note": "Loft dormer finished in anthracite cladding with lead flashing.",
+    "width": 2016,
+    "height": 1512,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBQCdASoYABIAPu1wsFKppiSiqAgBMB2JZwDImA5UXX5Ufyfi2D+sAfsuAAlOr6gd4AD+bRFZ5UZv6HYON6MA/lrN4ZuysH6IpRgriVFmsk7AWnzxk7J67VdcLQ9jKyV53ttdIW7CSZjFc6pJqLuhWEq7fIQ9Yz+jLff8NriMZwnRVibKqx834BzBFurGOWD08jCpenR0QpdL0AA="
+  },
+  {
+    "slug": "log-store",
+    "title": "Brick log store",
+    "category": "outdoor",
+    "note": "Reclaimed brick store with timber shelves and a slate roof.",
+    "width": 1529,
+    "height": 2048,
+    "widths": [
+      640,
+      1280,
+      1529
+    ],
+    "placeholder": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAACQBQCdASoYACAAPu1srlCppaQiqAqpMB2JQBdgAhpkA9fy8z9LFiNs09302wMjZ9jcCv2kAAD+8NJ5Qz3vmAd2i0afuT1wis9ghFay3dDegCYs82yfB6suoe1AOO6BrN3noXor06RPbdtgj0woKRV+I1AJHJT5gjBdjP8umohzKqri4RK/La505Us7WF6QtKKpDw+4f9prk++Mp8ADrbGXoAPgIDFq52Gr7LsXxY7q6wMR1rRs2oN7+9cuXX5J81EmmMktWd3fWQF6qCgOKAF4mfgeE8gA"
+  },
+  {
+    "slug": "fireplace",
+    "title": "Brick fireplace",
+    "category": "building",
+    "note": "Brick-lined chamber with a slate hearth and a timber beam.",
+    "width": 1512,
+    "height": 2016,
+    "widths": [
+      640,
+      1280,
+      1512
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASoYACAAPuVgqk2pJaQiMAwBIByJQBbZBDmPAqxUAo4BFkkXGae6ITphUqFc9gwAAP6uumnq8XftK3P8xWoq2MJju2VerwLsOk8UZaPH/nfEfaaPiaLkBOOb1rdWbJT26WP09d/OmnXbv6XeUZIjUJ1fkFX+w6Nwxa9kjSEkSfDI/5I6PAAAAA=="
+  },
+  {
+    "slug": "kitchen-tall-units",
+    "title": "Handleless kitchen",
+    "category": "kitchens",
+    "note": "Oak-effect tall units and a waterfall island mid-install.",
+    "width": 2016,
+    "height": 1512,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoYABIAPu1eqE6ppKOiMBgMATAdiWUAvdANxhyAS8qF25zED0wiO7h/frMwAP6QkSPzralpCvFbXrMfvRTMoNAVeM5FzSal0N6jvxWOXUn/KM7vDQhW6Syyz3GvtQO6IN90zBlJ3ASzad49yBPG5AVdfIqCAoywbjPpWQVnpCxQURLwAAA="
+  },
+  {
+    "slug": "kitchen-island",
+    "title": "Kitchen island",
+    "category": "kitchens",
+    "note": "Waterfall-end island built in place, ready for its worktop.",
+    "width": 1512,
+    "height": 2016,
+    "widths": [
+      640,
+      1280,
+      1512
+    ],
+    "placeholder": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAAAwBQCdASoYACAAPu1krE+ppSQiMBgIATAdiWMArhwNqdezvmpWd39db8Rhk+z318I7/AD+thdLDVoGYSMrqeILuadZ1t5uhkSGJIbxdsQUCA5iWj5b3+AOGTphx1UnapSZ7E51glrVCZE5VQQDvNOYGXKK5H/4iXFjSH6Ry8y69mw3xGewfaPoK4AmnsP5ZjmPMHdmt5rsqpzjBX2ZWL1wA0szSC+OZomWBi4QRhwzj4yPNZj/B/uH2Y19Z+dr9GW91s88vmYAAA=="
+  },
+  {
+    "slug": "kitchen-extension",
+    "title": "Kitchen extension",
+    "category": "kitchens",
+    "note": "Rear extension with roof lights and bi-fold doors, kitchen going in.",
+    "width": 1512,
+    "height": 2016,
+    "widths": [
+      640,
+      1280,
+      1512
+    ],
+    "placeholder": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBQCdASoYACAAPu1sqlEppaOiqAqpMB2JZQDE2YzGcNOovWBevt3Gwi7EVq3ZcMVWQASwAADeMlNmoU+nNE3D0ZlHch2OgzcLpCWydcs3GshBXapd0w7upon/zXHH2f26wGKO9/7YwImJV/6uCR7SaFGeonb416qIvqQzOyPoVt5h+5fIXQxL9n6gfxpWfbCPicsac6d38PCvcRteL7o/YiT4xOu6xV6/vnKbrUETedlJm2Zt3hDZ6pdUkAAA"
+  },
+  {
+    "slug": "u-shaped-kitchen",
+    "title": "U-shaped kitchen",
+    "category": "kitchens",
+    "note": "Shaker units and quartz worktops, ready for the floor.",
+    "width": 1152,
+    "height": 2048,
+    "widths": [
+      640,
+      1152
+    ],
+    "placeholder": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABwBgCdASoYACsAPu1ysFOppqQipWgBMB2JZQDE2FDCdAD9K60kAmmLJKfe/Y1Eo6nB9l+mv1xbm6EXuQAA/owg43dIthfuEJ9HZFHooDGBW1zrfGKbd0mNeZ1lKiBGJHcrDtJ/9u87ghSgB/Y3Yp6PpDu0Gn0MDLmHHKpTtrqhho/blBdOjaHgarHBoe2DSB0jb4O5wo2rJRcKvQk9bQBqWUEUkPG9MAGUVZdSlRAQDlYTffYT+xyE+WEibIr2EVxBHbpcaYwAAA=="
+  }
+]
