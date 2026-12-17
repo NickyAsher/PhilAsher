@@ -300,7 +300,7 @@ function initMotion() {
   gsap.set('.hero__drawing', { clipPath: 'inset(0% 100% 0% 0%)' });
   gsap.set('.hero__dims text, .hero__dims .dim__cons', { opacity: 0 });
   gsap.set('.hero__title .word', { yPercent: 110 });
-  gsap.set('.hero__lede, .hero__scroll, .hero__meta, .hero__caption, .nav', { opacity: 0 });
+  gsap.set('.hero__lede, .hero__scroll, .hero__caption, .nav', { opacity: 0 });
 
   // ── Loader → intro
   const num = $('.loader__num');
@@ -320,7 +320,7 @@ function initMotion() {
     .to('.hero__dims .dim__cons', { opacity: 1, duration: 0.8 }, '<0.4')
     .to(dimPaths, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', stagger: 0.1 }, '<0.3')
     .to('.hero__dims text', { opacity: 1, duration: 0.5, stagger: 0.08 }, '<0.4')
-    .to('.hero__lede, .hero__scroll, .hero__meta, .hero__caption, .nav', { opacity: 1, duration: 0.8, stagger: 0.1 }, '<')
+    .to('.hero__lede, .hero__scroll, .hero__caption, .nav', { opacity: 1, duration: 0.8, stagger: 0.1 }, '<')
     .add(() => {
       lenis.start();
       initScroll();
@@ -343,7 +343,7 @@ function initScroll() {
     .to('.hero__scan', { opacity: 1, duration: 0.05 }, 0.05)
     .fromTo('.hero__scan', { left: '0%' }, { left: '100%', duration: 0.85, ease: 'power1.inOut' }, 0.05)
     .fromTo('.hero__sheet', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)', duration: 0.85, ease: 'power1.inOut' }, 0.05)
-    .fromTo('.hero__photo, .hero__drawing', { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
+    .fromTo('.hero__photo, .hero__drawing, .hero__dims', { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
     .to('.hero__scan', { opacity: 0, duration: 0.05 }, 0.9)
     .to('.hero__caption-a', { opacity: 0, duration: 0.1 }, 0.5)
     .to('.hero__caption-b', { opacity: 1, duration: 0.1 }, 0.55)
