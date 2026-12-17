@@ -347,20 +347,46 @@ button { font: inherit; color: inherit; }
 .hero__dims .dim text { fill: var(--pencil); font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 .hero__dims .dim__cons { stroke: rgba(212, 230, 248, 0.3) !important; stroke-dasharray: 7 6; stroke-width: 0.9 !important; }
 
-/* the pencil line riding the edge of the wipe */
+/* the pencil line riding the edge of the wipe, with a grab handle */
+.hero__pin { touch-action: pan-y; }
+.hero__pin.is-dragging { user-select: none; -webkit-user-select: none; }
 .hero__scan {
-  position: absolute; top: 0; bottom: 0; left: 0;
-  width: 2px; background: var(--pencil);
+  position: absolute; top: 0; bottom: 0; left: 0; z-index: 2;
+  width: 2px; margin-left: -1px;
+  background: var(--pencil);
   box-shadow: 0 0 24px 2px rgba(232, 87, 42, 0.55);
-  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
 }
-.hero__scan span {
-  position: absolute; top: 50%;
+.hero__scan.is-off { opacity: 0; }
+.hero__knob {
+  position: absolute; top: 30%; left: 50%;
+  width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--pencil); color: #fff;
+  box-shadow: 0 0 0 6px rgba(232, 87, 42, 0.25), 0 10px 30px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  cursor: grab;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+}
+.hero__knob svg { width: 26px; height: 26px; }
+.hero__knob:hover, .hero__knob:focus-visible { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(232, 87, 42, 0.2), 0 10px 30px rgba(0, 0, 0, 0.35); }
+.hero__pin.is-dragging .hero__knob { transform: scale(0.92); cursor: grabbing; }
+.hero__knob::after { /* slow pulse to say "grab me" */
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--pencil);
+  animation: knobpulse 2.4s var(--ease-out) infinite;
+}
+@keyframes knobpulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
+.hero__tag {
+  position: absolute; top: 50%; transform: translateY(-50%);
   padding: 0.35rem 0.6rem; border-radius: 3px;
-  background: var(--pencil); color: #fff; font-size: 0.625rem; white-space: nowrap;
+  background: rgba(12, 22, 36, 0.75); color: #fff; font-size: 0.625rem; white-space: nowrap;
+  backdrop-filter: blur(4px);
 }
-.hero__scan span:first-child { left: 10px; }
-.hero__scan span:last-child { right: 10px; }
+.hero__tag--built { right: calc(100% + 14px); }
+.hero__tag--drawing { left: calc(100% + 14px); }
 
 .hero__shade {
   background:
@@ -374,7 +400,7 @@ button { font: inherit; color: inherit; }
   display: flex; gap: 2rem; opacity: 0.7; font-size: 0.6875rem;
 }
 .hero__content {
-  position: absolute; left: var(--gutter); bottom: clamp(2rem, 8vh, 5rem);
+  position: absolute; z-index: 3; left: var(--gutter); bottom: clamp(2rem, 8vh, 5rem);
   max-width: min(46rem, 90vw);
 }
 .hero__title {
@@ -869,7 +895,56 @@ button { font: inherit; color: inherit; }
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .hero__sheet { clip-path: inset(0 0 0 50%) !important; }
   .about__statement .w { opacity: 1; }
   .loader { display: none; }
 }
+
+/* ==========================================================================
+   Scroll nudge
+   ========================================================================== */
+.nudge {
+  position: fixed; left: 50%; bottom: 1.75rem; z-index: 95;
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.7rem 1.2rem 0.7rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(247, 242, 232, 0.94); color: var(--ink);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  transform: translate(-50%, calc(100% + 2.5rem));
+  opacity: 0; visibility: hidden;
+  transition: transform 0.7s var(--ease-out), opacity 0.4s, visibility 0s 0.7s;
+  pointer-events: none;
+}
+.nudge.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform 0.7s var(--ease-out), opacity 0.4s; }
+.nudge__mouse {
+  position: relative; flex: none;
+  width: 22px; height: 34px; border: 2px solid var(--ink); border-radius: 12px;
+}
+.nudge__mouse span {
+  position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px;
+  border-radius: 2px; background: var(--pencil);
+  animation: wheel 1.6s var(--ease-out) infinite;
+}
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
+.nudge__text { display: grid; line-height: 1.2; }
+.nudge__text strong { font-family: var(--f-display); font-size: 1.05rem; font-weight: 600; }
+.nudge__sub { color: var(--muted); font-size: 0.625rem; }
+.nudge__touch { display: none; }
+@media (hover: none) {
+  .nudge__desk { display: none; }
+  .nudge__touch { display: block; }
+  .nudge__mouse { border-radius: 50%; width: 28px; height: 28px; }
+  .nudge__mouse span { top: 14px; height: 2px; width: 2px; animation: none; }
+  .nudge__mouse::after { content: '↑'; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; animation: swipe 1.6s var(--ease-out) infinite; }
+}
+@keyframes swipe { from { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-6px); opacity: 0; } }
+@media (max-width: 900px) {
+  .hero__scroll { display: none; }
+  .hero__knob { top: 24%; }
+}
+@media (prefers-reduced-motion: reduce) { .nudge { display: none; } }
+
+/* nothing decorative (tilted batten, parallax-scaled photos) may widen the page on phones */
+html, body { overflow-x: clip; }
+.about__photo { overflow: hidden; }
+.nudge__text strong, .nudge__sub { white-space: nowrap; }
