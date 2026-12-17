@@ -58,7 +58,7 @@
     <main id="main">
       <!-- ═════════════ 00 · PLAN → BUILD: drawing wipes into the real job ═════════════ -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero__pin">
+        <div class="hero__pin" data-cursor="Drag">
           <div class="hero__stage" aria-hidden="true">
             <img class="hero__photo" src="/img/hero-house-photo.webp" alt="" width="1356" height="698" fetchpriority="high" />
             <div class="hero__sheet">
@@ -90,9 +90,16 @@
                 </g>
               </svg>
             </div>
-            <div class="hero__scan"><span class="mono">Drawing</span><span class="mono">Built</span></div>
           </div>
           <div class="hero__shade" aria-hidden="true"></div>
+          <div class="hero__scan is-off">
+            <div class="hero__knob" role="slider" tabindex="0" aria-label="Compare the drawing with the finished build"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="hero__tag hero__tag--built mono" aria-hidden="true">Built</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span class="hero__tag hero__tag--drawing mono" aria-hidden="true">Drawing</span>
+            </div>
+          </div>
 
           <div class="hero__content">
             <h1 class="hero__title" id="hero-title">
@@ -115,6 +122,15 @@
           </p>
         </div>
       </section>
+
+      <div class="nudge" role="status" aria-live="polite">
+        <span class="nudge__mouse" aria-hidden="true"><span></span></span>
+        <span class="nudge__text">
+          <strong class="nudge__desk">Scroll to build it</strong>
+          <strong class="nudge__touch">Swipe up to build it</strong>
+          <span class="nudge__sub mono">or drag the line ⟷</span>
+        </span>
+      </div>
 
       <!-- ═════════════ 01 · ABOUT ═════════════ -->
       <section class="about section" id="about" aria-labelledby="about-title">

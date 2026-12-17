@@ -11,6 +11,9 @@ import { Flip } from 'gsap/Flip';
 import Lenis from 'lenis';
 import projects from './projects.json';
 import { createLightbox } from './lightbox.js';
+import { createHeroWipe } from './hero.js';
+
+let heroWipe = null; // the hero's drawing/build wipe, shared by intro, scroll and drag
 import { srcset, bestSrc, CATEGORY_LABEL } from './images.js';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
@@ -259,6 +262,7 @@ if (reduced) {
   $('.loader')?.remove();
   bricksEl.remove();
   $('.dt__pins-block').style.opacity = 0;
+  createHeroWipe({ rest: 0.5 }).jump(0.5);
   initNavState();
 } else {
   initMotion();
@@ -302,6 +306,9 @@ function initMotion() {
   gsap.set('.hero__title .word', { yPercent: 110 });
   gsap.set('.hero__lede, .hero__scroll, .hero__caption, .nav', { opacity: 0 });
 
+  const wipe = createHeroWipe({ rest: 0.32 });
+  heroWipe = wipe;
+
   // ── Loader → intro
   const num = $('.loader__num');
   const counter = { v: 0 };
@@ -321,9 +328,13 @@ function initMotion() {
     .to(dimPaths, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', stagger: 0.1 }, '<0.3')
     .to('.hero__dims text', { opacity: 1, duration: 0.5, stagger: 0.08 }, '<0.4')
     .to('.hero__lede, .hero__scroll, .hero__caption, .nav', { opacity: 1, duration: 0.8, stagger: 0.1 }, '<')
+    // the pencil line slides in from the left, overshoots a touch, and settles
+    .add(() => wipe.to(wipe.rest + 0.06), '-=0.2')
+    .add(() => wipe.to(wipe.rest), '+=0.55')
     .add(() => {
       lenis.start();
       initScroll();
+      initNudge(wipe);
     }, '-=1.2');
 
   Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => intro.play());
@@ -332,21 +343,21 @@ function initMotion() {
 function initScroll() {
   const mm = gsap.matchMedia();
 
-  /* ── 00 Hero: a pencil line sweeps across, turning the drawing into the job ── */
+  /* ── 00 Hero: scrolling pushes the pencil line across; dragging works too ── */
   gsap
     .timeline({
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', scrub: 0.7, pin: true },
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: '+=140%',
+        scrub: 0.7,
+        pin: true,
+        onUpdate: (self) => heroWipe.fromScroll(self.progress),
+      },
       defaults: { ease: 'none' },
     })
     .to('.hero__scroll', { opacity: 0, duration: 0.1 }, 0)
-    .to('.hero__dims', { opacity: 0, duration: 0.35 }, 0.05)
-    .to('.hero__scan', { opacity: 1, duration: 0.05 }, 0.05)
-    .fromTo('.hero__scan', { left: '0%' }, { left: '100%', duration: 0.85, ease: 'power1.inOut' }, 0.05)
-    .fromTo('.hero__sheet', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)', duration: 0.85, ease: 'power1.inOut' }, 0.05)
     .fromTo('.hero__photo, .hero__drawing, .hero__dims', { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
-    .to('.hero__scan', { opacity: 0, duration: 0.05 }, 0.9)
-    .to('.hero__caption-a', { opacity: 0, duration: 0.1 }, 0.5)
-    .to('.hero__caption-b', { opacity: 1, duration: 0.1 }, 0.55)
     .to('.hero__content', { y: -30, duration: 1 }, 0);
 
   /* ── 01 About ── */
@@ -472,6 +483,28 @@ function initScroll() {
   });
 
   ScrollTrigger.refresh();
+}
+
+/* ==========================================================================
+   Scroll nudge: if nobody has scrolled or dragged a few seconds after the
+   intro, a pill pops up from the bottom. It goes for good on first scroll.
+   ========================================================================== */
+function initNudge(wipe) {
+  const nudge = $('.nudge');
+  let done = false;
+  const dismiss = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    nudge.classList.remove('is-on');
+    window.removeEventListener('scroll', onScroll);
+  };
+  const onScroll = () => window.scrollY > 30 && dismiss();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  wipe.onFirstTouch(dismiss);
+  const timer = setTimeout(() => {
+    if (!done && window.scrollY < 30) nudge.classList.add('is-on');
+  }, 3000);
 }
 
 /* ==========================================================================
