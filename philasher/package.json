@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs",
+    "blueprint": "node scripts/make-blueprint.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },

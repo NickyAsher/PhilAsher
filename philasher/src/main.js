@@ -106,12 +106,21 @@ for (let r = 0; r < COURSES; r++) {
       height: `calc(${100 / COURSES}% - 4px)`,
     });
     b.style.setProperty('--c', BRICK_COLOURS[(r * 7 + c * 3 + (r * c) % 5) % BRICK_COLOURS.length]);
+    // which slice of the photo this brick carries
+    b.style.setProperty('--bx', (left / 100).toFixed(4));
+    b.style.setProperty('--by', (r / COURSES).toFixed(4));
     bricksEl.appendChild(b);
     row.push(b);
   }
   courses.push(row);
 }
-bricksEl.style.background = '#cdbca3'; // mortar while the wall is up
+// Each brick shows its piece of the photo, so laying the wall builds the picture.
+bricksEl.style.setProperty('--photo', `url(${$('.building__reveal').getAttribute('src')})`);
+new ResizeObserver(([entry]) => {
+  const { width, height } = entry.contentRect;
+  bricksEl.style.setProperty('--ww', `${width}px`);
+  bricksEl.style.setProperty('--wh', `${height}px`);
+}).observe(bricksEl);
 
 /* ==========================================================================
    Lightbox
@@ -181,6 +190,68 @@ $$('.filter').forEach((btn) =>
 );
 
 /* ==========================================================================
+   Work carousel: native horizontal scroll, plus drag, arrows and progress
+   ========================================================================== */
+initCarousel();
+function initCarousel() {
+  const bar = $('.work__progress span');
+  const prev = $('.work__arrow[data-dir="-1"]');
+  const next = $('.work__arrow[data-dir="1"]');
+  const imgs = $$('.card__media img', track);
+
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const p = max > 0 ? track.scrollLeft / max : 0;
+    bar.style.transform = `scaleX(${Math.max(0.04, p)})`;
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft > max - 4;
+    if (reduced) return;
+    // subtle parallax: each photo drifts against the direction of travel
+    const mid = window.innerWidth / 2;
+    imgs.forEach((img) => {
+      const r = img.parentElement.getBoundingClientRect();
+      const offset = (r.left + r.width / 2 - mid) / window.innerWidth;
+      img.style.transform = `translateX(${(-offset * 8).toFixed(2)}%)`;
+    });
+  };
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  const step = (dir) => {
+    const card = track.querySelector('.card');
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({ left: dir * (card.getBoundingClientRect().width + gap), behavior: reduced ? 'auto' : 'smooth' });
+  };
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+
+  // Click-and-drag with a mouse (touch already swipes natively)
+  let drag = null;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 5) {
+      drag.moved = true;
+      track.classList.add('is-dragging');
+    }
+    if (drag.moved) track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const moved = drag.moved;
+    drag = null;
+    track.classList.remove('is-dragging');
+    // a drag shouldn't also count as a click on the card
+    if (moved) track.addEventListener('click', (e) => e.stopPropagation(), { capture: true, once: true });
+  });
+}
+
+/* ==========================================================================
    Reduced motion: stop here, with everything visible and native scrolling.
    ========================================================================== */
 if (reduced) {
@@ -220,15 +291,16 @@ function initMotion() {
   initMagnetic();
   initRuler();
 
-  // Prepare the hero drawing for its "ink" intro
-  const inkPaths = $$('.drawing .ink > *, .drawing .dims > :not(.dims__cons)');
-  inkPaths.forEach((p) => {
+  // Prepare the hero: the drawing plots in, dimension lines draw themselves
+  const dimPaths = $$('.hero__dims .dim path:not(.dim__cons)');
+  dimPaths.forEach((p) => {
     const len = p.getTotalLength();
     gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
   });
-  gsap.set('.drawing .dims__cons, .drawing .dims__text', { opacity: 0 });
+  gsap.set('.hero__drawing', { clipPath: 'inset(0% 100% 0% 0%)' });
+  gsap.set('.hero__dims text, .hero__dims .dim__cons', { opacity: 0 });
   gsap.set('.hero__title .word', { yPercent: 110 });
-  gsap.set('.hero__lede, .hero__scroll, .hero__meta, .nav', { opacity: 0 });
+  gsap.set('.hero__lede, .hero__scroll, .hero__meta, .hero__caption, .nav', { opacity: 0 });
 
   // ── Loader → intro
   const num = $('.loader__num');
@@ -244,9 +316,11 @@ function initMotion() {
       document.body.classList.remove('is-loading');
     })
     .to('.hero__title .word', { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.06 }, '-=0.45')
-    .to(inkPaths, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.07 }, '<0.1')
-    .to('.drawing .dims__cons, .drawing .dims__text', { opacity: 1, duration: 0.8, stagger: 0.1 }, '-=0.8')
-    .to('.hero__lede, .hero__scroll, .hero__meta, .nav', { opacity: 1, duration: 0.8, stagger: 0.1 }, '<')
+    .to('.hero__drawing', { clipPath: 'inset(0% 0% 0% 0%)', duration: 2, ease: 'power2.inOut' }, '<-0.2')
+    .to('.hero__dims .dim__cons', { opacity: 1, duration: 0.8 }, '<0.4')
+    .to(dimPaths, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', stagger: 0.1 }, '<0.3')
+    .to('.hero__dims text', { opacity: 1, duration: 0.5, stagger: 0.08 }, '<0.4')
+    .to('.hero__lede, .hero__scroll, .hero__meta, .hero__caption, .nav', { opacity: 1, duration: 0.8, stagger: 0.1 }, '<')
     .add(() => {
       lenis.start();
       initScroll();
@@ -258,22 +332,22 @@ function initMotion() {
 function initScroll() {
   const mm = gsap.matchMedia();
 
-  /* ── 00 Hero: the drawing becomes a building ── */
+  /* ── 00 Hero: a pencil line sweeps across, turning the drawing into the job ── */
   gsap
     .timeline({
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', scrub: 0.6, pin: true },
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', scrub: 0.7, pin: true },
       defaults: { ease: 'none' },
     })
-    .to('.drawing .fill__ground', { opacity: 1, duration: 0.2 })
-    .to('.drawing .fill__wall', { opacity: 1, duration: 0.5 })
-    .to('.drawing .fill__roof, .drawing .fill__chimney', { opacity: 1, duration: 0.4 }, '-=0.15')
-    .to('.drawing .fill__glass', { opacity: 0.85, duration: 0.3, stagger: 0.05 }, '-=0.1')
-    .to('.drawing .fill__door', { opacity: 1, duration: 0.3 }, '-=0.1')
-    .to('.drawing .ink', { opacity: 0.35, duration: 0.5 }, 0.4)
-    .to('.drawing .dims, .drawing .dims__text', { opacity: 0, duration: 0.4 }, 0.6)
-    .to('.hero__grid', { opacity: 0.35, duration: 1 }, 0)
-    .to('.hero__title', { yPercent: -12, duration: 1 }, 0)
-    .to('.hero__scroll', { opacity: 0, duration: 0.2 }, 0);
+    .to('.hero__scroll', { opacity: 0, duration: 0.1 }, 0)
+    .to('.hero__dims', { opacity: 0, duration: 0.35 }, 0.05)
+    .to('.hero__scan', { opacity: 1, duration: 0.05 }, 0.05)
+    .fromTo('.hero__scan', { left: '0%' }, { left: '100%', duration: 0.85, ease: 'power1.inOut' }, 0.05)
+    .fromTo('.hero__sheet', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)', duration: 0.85, ease: 'power1.inOut' }, 0.05)
+    .fromTo('.hero__photo, .hero__drawing', { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
+    .to('.hero__scan', { opacity: 0, duration: 0.05 }, 0.9)
+    .to('.hero__caption-a', { opacity: 0, duration: 0.1 }, 0.5)
+    .to('.hero__caption-b', { opacity: 1, duration: 0.1 }, 0.55)
+    .to('.hero__content', { y: -30, duration: 1 }, 0);
 
   /* ── 01 About ── */
   const statement = $('.about__statement');
@@ -311,90 +385,61 @@ function initScroll() {
     { xPercent: 0 },
     { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.batten', start: 'top bottom', end: 'bottom top', scrub: 0.5 } }
   );
+  // the screws turn as the batten slides
+  gsap.fromTo(
+    '.batten .screw',
+    { rotation: 0 },
+    { rotation: 540, ease: 'none', scrollTrigger: { trigger: '.batten', start: 'top bottom', end: 'bottom top', scrub: 0.5 } }
+  );
 
-  /* ── 02 Building: lay the wall, then knock it through ── */
-  const allBricks = courses.flat();
-  const buildTl = (st) => {
-    const tl = gsap.timeline({ scrollTrigger: st, defaults: { ease: 'power2.out' } });
-    [...courses].reverse().forEach((row, i) => {
-      tl.from(row, { yPercent: -160, opacity: 0, duration: 0.35, stagger: 0.05 }, i * 0.14);
-    });
-    tl.from('.building .services li', { opacity: 0, x: -24, stagger: 0.08, duration: 0.4 }, 0.6)
-      .to({}, { duration: 0.6 }) // hold the finished wall
-      .to(allBricks, {
-        opacity: 0,
-        scale: 0.4,
-        rotation: () => gsap.utils.random(-25, 25),
-        yPercent: () => gsap.utils.random(40, 160),
-        duration: 0.5,
-        ease: 'power2.in',
-        stagger: { each: 0.012, from: 'random' },
-      })
-      .to(bricksEl, { backgroundColor: 'rgba(205,188,163,0)', duration: 0.6 }, '<0.2')
-      .from('.building__reveal', { scale: 1.2, duration: 1.4, ease: 'power2.out' }, '<')
-      .to('.building__caption', { opacity: 1, duration: 0.3 }, '-=0.4');
-    return tl;
-  };
-
-  mm.add('(min-width: 901px)', () => {
-    buildTl({ trigger: '.building', start: 'top top', end: '+=230%', scrub: 0.8, pin: true });
+  /* ── 02 Building: lay the wall course by course; the bricks build the photo ── */
+  const reveal = $('.building__reveal');
+  gsap.set(reveal, { opacity: 0 });
+  // Plays once, as soon as the wall comes into view; no scrubbing, no pinning.
+  const build = gsap.timeline({
+    defaults: { ease: 'power2.out' },
+    scrollTrigger: { trigger: '.building__wall', start: 'top 70%', once: true },
   });
-  mm.add('(max-width: 900px)', () => {
-    buildTl({ trigger: '.building__wall', start: 'top 85%', end: 'bottom 10%', scrub: 0.8 });
+  [...courses].reverse().forEach((row, i) => {
+    build.from(row, { yPercent: -160, opacity: 0, duration: 0.3, stagger: 0.04 }, i * 0.08);
   });
+  build
+    .from('.building .services li', { opacity: 0, x: -24, stagger: 0.07, duration: 0.5 }, 0.2)
+    // pointing: mortar and brick tint fade away, leaving the clean photo
+    .to(bricksEl, { '--tint': 0, duration: 0.7, ease: 'power1.inOut' }, '+=0.25')
+    .to(reveal, { opacity: 1, duration: 0.6, ease: 'none' }, '<0.15')
+    .to(bricksEl, { opacity: 0, duration: 0.2, ease: 'none' })
+    .fromTo(reveal, { scale: 1 }, { scale: 1.06, duration: 1.6, ease: 'power2.out' }, '<')
+    .to('.building__caption', { opacity: 1, duration: 0.4 }, '<');
 
   /* ── 03 Joinery: mark out, cut, slide home ── */
   const layout = $('.dt__layout');
-  const joinTl = (st) =>
-    gsap
-      .timeline({ scrollTrigger: st, defaults: { ease: 'none' } })
-      .fromTo(layout, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05)
-      .fromTo(layout, { strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.25 }, 0.05)
-      .to('.dt__pins-block', { opacity: 0, duration: 0.15 }, 0.3)
-      .to(layout, { opacity: 0, duration: 0.1 }, 0.4)
-      .fromTo('.dt__tails', { x: -90 }, { x: 0, duration: 0.4, ease: 'power2.inOut' }, 0.45)
-      .fromTo('.dt__pins', { x: 190 }, { x: 0, duration: 0.4, ease: 'power2.inOut' }, 0.45)
-      .from('.dt__notes', { opacity: 0, duration: 0.15 }, 0.85)
-      .from('.joinery .services li', { opacity: 0, y: 16, stagger: 0.03, duration: 0.15 }, 0.2);
-
-  mm.add('(min-width: 901px)', () => {
-    joinTl({ trigger: '.joinery', start: 'top top', end: '+=160%', scrub: 0.8, pin: true });
-  });
-  mm.add('(max-width: 900px)', () => {
-    joinTl({ trigger: '.dovetail', start: 'top 85%', end: 'bottom 35%', scrub: 0.8 });
-  });
+  // Plays once when the joint comes into view: mark out, cut the sockets, slide home.
+  gsap
+    .timeline({ scrollTrigger: { trigger: '.dovetail', start: 'top 70%', once: true } })
+    .from('.joinery .services li', { opacity: 0, y: 16, stagger: 0.07, duration: 0.5, ease: 'power2.out' }, 0)
+    .fromTo(layout, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.1)
+    .fromTo(layout, { strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.8, ease: 'none' }, 0.1)
+    .to('.dt__pins-block', { opacity: 0, duration: 0.45, ease: 'power1.inOut' }, 0.9)
+    .to(layout, { opacity: 0, duration: 0.3 }, 1.25)
+    .fromTo('.dt__tails', { x: -90 }, { x: 0, duration: 1.1, ease: 'power3.inOut' }, 1.45)
+    .fromTo('.dt__pins', { x: 190 }, { x: 0, duration: 1.1, ease: 'power3.inOut' }, 1.45)
+    // a little settle as the joint seats
+    .to('.dt__tails, .dt__pins', { y: 2, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.inOut' })
+    .from('.dt__notes', { opacity: 0, duration: 0.5 }, '-=0.05');
 
   $$('.display').forEach((h) =>
     gsap.from(h, { y: 60, opacity: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%' } })
   );
 
-  /* ── 04 Work: horizontal track ── */
-  mm.add('(min-width: 901px)', () => {
-    const distance = () => track.scrollWidth - window.innerWidth;
-    const scroller = gsap.to(track, {
-      x: () => -distance(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.work',
-        start: 'top top',
-        end: () => `+=${distance()}`,
-        scrub: 0.8,
-        pin: true,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => gsap.set('.work__progress span', { scaleX: self.progress }),
-      },
-    });
-    $$('.card__media img', track).forEach((img) =>
-      gsap.fromTo(
-        img,
-        { xPercent: -7 },
-        {
-          xPercent: 7,
-          ease: 'none',
-          scrollTrigger: { trigger: img.closest('.card'), containerAnimation: scroller, start: 'left right', end: 'right left', scrub: true },
-        }
-      )
-    );
+  /* ── 04 Work: cards rise in; the carousel itself is driven by initCarousel() ── */
+  gsap.from('.work .card', {
+    opacity: 0,
+    y: 60,
+    duration: 1,
+    ease: 'power3.out',
+    stagger: 0.08,
+    scrollTrigger: { trigger: '.work__track', start: 'top 85%', once: true },
   });
 
   /* ── 05 Gallery: tiles wipe in ── */
