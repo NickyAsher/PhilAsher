@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phil Asher — Building &amp; Joinery · Lymm, Cheshire</title>
+    <meta name="description" content="Phil Asher Building & Joinery — kitchens, extensions, staircases, brickwork, driveways and bespoke joinery across Cheshire and South Manchester. Based in Lymm." />
+    <meta name="theme-color" content="#14263d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <meta property="og:title" content="Phil Asher — Building & Joinery" />
+    <meta property="og:description" content="From the first footing to the final finish. Building and joinery across Cheshire and South Manchester." />
+    <meta property="og:image" content="/img/shepherds-hut-1280.webp" />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="is-loading">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ───────────── Loader: a tape measure running out ───────────── -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <p class="loader__label mono">Measure twice&nbsp;·&nbsp;cut once</p>
+        <div class="loader__tape">
+          <div class="loader__ticks"></div>
+          <div class="loader__hook"></div>
+        </div>
+        <p class="loader__count mono"><span class="loader__num">0</span> mm</p>
+      </div>
+    </div>
+
+    <!-- ───────────── Cursor + progress ruler ───────────── -->
+    <div class="cursor" aria-hidden="true">
+      <span class="cursor__h"></span><span class="cursor__v"></span>
+      <span class="cursor__ring"></span>
+      <span class="cursor__label mono"></span>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <div class="ruler__ticks"></div>
+      <div class="ruler__marker"><span class="ruler__readout mono">0</span></div>
+    </div>
+
+    <!-- ───────────── Header ───────────── -->
+    <header class="nav">
+      <a class="nav__brand" href="#top" aria-label="Phil Asher Building and Joinery, back to top">
+        <span class="stamp">PA</span>
+        <span class="nav__name">Phil Asher<small>Building &amp; Joinery</small></span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#building">Building</a>
+        <a href="#joinery">Joinery</a>
+        <a href="#work">Work</a>
+        <a href="#gallery">Gallery</a>
+      </nav>
+      <a class="btn btn--small magnetic" href="#contact"><span>Get in touch</span></a>
+    </header>
+
+    <main id="main">
+      <!-- ═════════════ 00 · PLAN — blueprint hero ═════════════ -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="hero__pin">
+          <div class="hero__meta mono" aria-hidden="true">
+            <span>DWG No. PA-001</span>
+            <span>Elevation A · Scale 1:50</span>
+            <span>Lymm, Cheshire</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span class="word">Built</span> <span class="word">to</span> <span class="word">last.</span></span>
+            <span class="line line--accent"><span class="word">Made</span> <span class="word">to</span> <span class="word">measure.</span></span>
+          </h1>
+
+          <p class="hero__lede">
+            Building and joinery across Cheshire and South Manchester, from the first footing
+            to the final coat of finish.
+          </p>
+
+          <svg class="drawing" viewBox="0 0 800 540" role="img" aria-label="A technical drawing of a house which fills in with brick, tile and timber as you scroll">
+            <defs>
+              <pattern id="pat-brick" width="36" height="16" patternUnits="userSpaceOnUse">
+                <rect width="36" height="16" fill="#9c4a32" />
+                <rect x="0" y="0" width="17" height="7" fill="#a8543a" />
+                <rect x="19" y="8" width="17" height="7" fill="#8f4330" />
+                <path d="M0 7.5H36M0 15.5H36M18 0V7.5M0 8V16M36 8V16" stroke="#d8c6ad" stroke-width="1.2" />
+              </pattern>
+              <pattern id="pat-tile" width="22" height="12" patternUnits="userSpaceOnUse">
+                <rect width="22" height="12" fill="#3a3d43" />
+                <path d="M0 11.5H22M11 0V11.5" stroke="#26282c" stroke-width="1.4" />
+                <rect x="1" y="1" width="9" height="3" fill="#44484f" />
+              </pattern>
+              <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves="3" seed="4" />
+                <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.33  0 0 0 0 0.16  0 0 0 0.9 0" />
+                <feComposite in2="SourceGraphic" operator="in" />
+                <feBlend in2="SourceGraphic" mode="multiply" />
+              </filter>
+            </defs>
+
+            <!-- materials (revealed on scroll) -->
+            <g class="fill">
+              <rect class="fill__wall" x="180" y="232" width="440" height="228" fill="url(#pat-brick)" />
+              <polygon class="fill__roof" points="148,236 400,72 652,236" fill="url(#pat-tile)" />
+              <rect class="fill__chimney" x="500" y="96" width="42" height="80" fill="url(#pat-brick)" />
+              <rect class="fill__glass" x="228" y="282" width="94" height="74" fill="#b9d3df" />
+              <rect class="fill__glass" x="478" y="282" width="94" height="74" fill="#b9d3df" />
+              <circle class="fill__glass" cx="400" cy="172" r="28" fill="#b9d3df" />
+              <g class="fill__door"><rect x="368" y="336" width="64" height="124" fill="#b0743c" /><path d="M376 344h48v46h-48z M376 406h48v46h-48z" fill="#9a6130" /><circle cx="422" cy="400" r="3" fill="#e9c33b" /></g>
+              <rect class="fill__ground" x="60" y="460" width="680" height="10" fill="#6f7d4a" />
+            </g>
+
+            <!-- line work (draws itself) -->
+            <g class="ink" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path class="ink__ground" d="M60 460H740" />
+              <path d="M180 460V232H620V460" />
+              <path d="M148 236L400 72L652 236" />
+              <path d="M500 176V96H542V148" />
+              <path d="M228 282h94v74h-94z M275 282v74 M228 319h94" />
+              <path d="M478 282h94v74h-94z M525 282v74 M478 319h94" />
+              <circle cx="400" cy="172" r="28" />
+              <path d="M368 460V336H432V460 M368 398H432 M420 400v8" />
+              <path class="ink__sill" d="M220 360h110 M470 360h110" />
+            </g>
+
+            <!-- construction + dimensions -->
+            <g class="dims" fill="none">
+              <path class="dims__cons" d="M400 40V500 M120 232H680" />
+              <path d="M180 500H620 M180 492v16 M620 492v16" />
+              <path d="M680 232V460 M672 232h16 M672 460h16" />
+              <path d="M210 236a40 40 0 0 0 -8 -16" />
+            </g>
+            <g class="dims__text mono">
+              <text x="400" y="526" text-anchor="middle">4 400</text>
+              <text x="700" y="350" text-anchor="start">2 300</text>
+              <text x="216" y="214">42°</text>
+              <text x="410" y="56">℄</text>
+            </g>
+          </svg>
+
+          <div class="hero__scroll mono" aria-hidden="true">
+            <span>Scroll to start the build</span>
+            <span class="hero__scroll-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════════ 01 · ABOUT ═════════════ -->
+      <section class="about section" id="about" aria-labelledby="about-title">
+        <header class="chapter">
+          <span class="chapter__num mono">01</span>
+          <span class="chapter__rule"></span>
+          <span class="chapter__name mono">The builder</span>
+        </header>
+
+        <h2 class="visually-hidden" id="about-title">About Phil</h2>
+        <p class="about__statement reveal-words">
+          Decades on the tools. From small repairs to kitchens, extensions and completely
+          bespoke builds, Phil sees every job through from the first line on paper to the
+          last screw in the hinge.
+        </p>
+
+        <div class="about__body">
+          <dl class="spec">
+            <div class="spec__row"><dt>Trade</dt><dd>Builder &amp; joiner</dd></div>
+            <div class="spec__row"><dt>Based</dt><dd>Lymm, Cheshire</dd></div>
+            <div class="spec__row"><dt>Covering</dt><dd>Cheshire &amp; South Manchester</dd></div>
+            <div class="spec__row"><dt>Experience</dt><dd>Decades</dd></div>
+            <div class="spec__row"><dt>Scope</dt><dd>Repairs → full bespoke builds</dd></div>
+          </dl>
+
+          <figure class="about__photo reveal-clip">
+            <img src="/img/shepherds-hut-1280.webp" alt="A green shepherd's hut with hardwood doors and windows, standing on gravel under an autumn oak" width="2016" height="1512" loading="lazy" />
+            <figcaption class="mono">Fig. 1: Shepherd's hut, hardwood joinery</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ═════════════ Marquee batten ═════════════ -->
+      <div class="batten" aria-hidden="true">
+        <div class="batten__track">
+          <span>Kitchens</span><i>✕</i><span>Extensions</span><i>✕</i><span>Staircases</span><i>✕</i><span>Brickwork</span><i>✕</i><span>Driveways</span><i>✕</i><span>Fitted wardrobes</span><i>✕</i><span>Patios</span><i>✕</i><span>Bespoke joinery</span><i>✕</i>
+        </div>
+      </div>
+
+      <!-- ═════════════ 02 · BUILDING — brick wall ═════════════ -->
+      <section class="building" id="building" aria-labelledby="building-title">
+        <div class="building__pin">
+          <div class="building__wall" aria-hidden="true">
+            <img class="building__reveal" src="/img/pizza-oven-1040.webp" alt="" width="1040" height="1446" loading="lazy" />
+            <div class="bricks"></div>
+          </div>
+
+          <div class="building__copy">
+            <header class="chapter chapter--light">
+              <span class="chapter__num mono">02</span>
+              <span class="chapter__rule"></span>
+              <span class="chapter__name mono">Groundwork &amp; brick</span>
+            </header>
+            <h2 class="display" id="building-title">Every job starts<br />on solid ground.</h2>
+            <p class="building__lede">
+              Footings, walls and roofs, laid course by course, level and plumb.
+            </p>
+            <ul class="services">
+              <li><span class="mono">2.1</span>Extensions</li>
+              <li><span class="mono">2.2</span>Brickwork &amp; piers</li>
+              <li><span class="mono">2.3</span>Dormers &amp; lofts</li>
+              <li><span class="mono">2.4</span>Fireplaces</li>
+              <li><span class="mono">2.5</span>Driveways &amp; setts</li>
+              <li><span class="mono">2.6</span>Patios &amp; paving</li>
+            </ul>
+          </div>
+          <p class="building__caption mono" aria-hidden="true">Fig. 2: Brick pizza oven &amp; outdoor kitchen</p>
+        </div>
+      </section>
+
+      <!-- ═════════════ 03 · JOINERY — dovetail ═════════════ -->
+      <section class="joinery" id="joinery" aria-labelledby="joinery-title">
+        <div class="joinery__pin">
+          <header class="chapter">
+            <span class="chapter__num mono">03</span>
+            <span class="chapter__rule"></span>
+            <span class="chapter__name mono">Joinery</span>
+          </header>
+
+          <h2 class="display joinery__title" id="joinery-title">
+            <span class="woodtext">Joined</span> by hand.<br />Made to fit.
+          </h2>
+
+          <svg class="dovetail" viewBox="120 40 640 370" role="img" aria-label="Two boards with dovetails slide together into a tight joint">
+            <defs>
+              <filter id="f-oak" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.008 0.22" numOctaves="3" seed="9" />
+                <feColorMatrix values="0 0 0 0 0.42  0 0 0 0 0.25  0 0 0 0 0.11  0 0 0 0.55 0" />
+                <feComposite in2="SourceGraphic" operator="in" />
+                <feBlend in2="SourceGraphic" mode="multiply" />
+              </filter>
+              <filter id="f-walnut" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.22 0.01" numOctaves="3" seed="2" />
+                <feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 0 0.04  0 0 0 0.6 0" />
+                <feComposite in2="SourceGraphic" operator="in" />
+                <feBlend in2="SourceGraphic" mode="multiply" />
+              </filter>
+            </defs>
+
+            <!-- pin board (walnut): a block with tail-shaped sockets cut out -->
+            <g class="dt__pins">
+              <path class="dt__pins-solid" fill="#6b4329" filter="url(#f-walnut)" fill-rule="evenodd"
+                d="M440 60H560V340H440Z M440 94L560 80V140L440 126Z M440 184L560 170V230L440 216Z M440 274L560 260V320L440 306Z" />
+              <path class="dt__pins-block" fill="#6b4329" filter="url(#f-walnut)" d="M440 60H560V340H440Z" />
+              <path class="dt__layout" fill="none" d="M440 94L560 80V140L440 126Z M440 184L560 170V230L440 216Z M440 274L560 260V320L440 306Z" />
+            </g>
+
+            <!-- tail board (oak) -->
+            <g class="dt__tails">
+              <path fill="#c98d52" filter="url(#f-oak)"
+                d="M140 60H440V94L560 80V140L440 126V184L560 170V230L440 216V274L560 260V320L440 306V340H140Z" />
+            </g>
+
+            <g class="dt__notes mono">
+              <path class="dt__leader" d="M600 120 L660 92 H740" fill="none" />
+              <text x="664" y="84">1:6 slope</text>
+              <path class="dt__leader" d="M300 360 V380 H420" fill="none" />
+              <text x="306" y="396">no screws, no nails</text>
+            </g>
+          </svg>
+
+          <ul class="services services--grid">
+            <li><span class="mono">3.1</span>Kitchens</li>
+            <li><span class="mono">3.2</span>Staircases</li>
+            <li><span class="mono">3.3</span>Fitted wardrobes</li>
+            <li><span class="mono">3.4</span>Doors &amp; windows</li>
+            <li><span class="mono">3.5</span>Oak flooring</li>
+            <li><span class="mono">3.6</span>One-off pieces</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═════════════ 04 · WORK — horizontal featured ═════════════ -->
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="work__pin">
+          <div class="work__head">
+            <header class="chapter chapter--light">
+              <span class="chapter__num mono">04</span>
+              <span class="chapter__rule"></span>
+              <span class="chapter__name mono">Selected work</span>
+            </header>
+            <h2 class="display" id="work-title">Finished, signed off,<br />still standing.</h2>
+          </div>
+          <div class="work__track" data-featured="pizza-oven,shepherds-hut,shaker-kitchen,oak-staircase,garden-room,cobbled-drive"></div>
+          <div class="work__progress" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+
+      <!-- ═════════════ 05 · GALLERY ═════════════ -->
+      <section class="gallery section" id="gallery" aria-labelledby="gallery-title">
+        <header class="chapter">
+          <span class="chapter__num mono">05</span>
+          <span class="chapter__rule"></span>
+          <span class="chapter__name mono">The gallery</span>
+        </header>
+        <div class="gallery__head">
+          <h2 class="display" id="gallery-title">The job file.</h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter is-active" data-filter="all" aria-pressed="true">All <sup></sup></button>
+            <button class="filter" data-filter="kitchens" aria-pressed="false">Kitchens <sup></sup></button>
+            <button class="filter" data-filter="joinery" aria-pressed="false">Joinery <sup></sup></button>
+            <button class="filter" data-filter="building" aria-pressed="false">Building <sup></sup></button>
+            <button class="filter" data-filter="outdoor" aria-pressed="false">Outdoor <sup></sup></button>
+          </div>
+        </div>
+        <ul class="masonry" aria-live="polite"></ul>
+      </section>
+
+      <!-- ═════════════ 06 · CONTACT ═════════════ -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact__inner">
+          <header class="chapter chapter--light">
+            <span class="chapter__num mono">06</span>
+            <span class="chapter__rule"></span>
+            <span class="chapter__name mono">Let's build</span>
+          </header>
+          <h2 class="contact__title" id="contact-title">
+            <span class="line"><span class="word">Got</span> <span class="word">a</span> <span class="word">project</span></span>
+            <span class="line"><span class="word">in</span> <span class="word woodtext">mind?</span></span>
+          </h2>
+          <p class="contact__lede">
+            Tell Phil what you're planning (a repair, a kitchen, an extension, something
+            nobody's built before) and he'll come and take a look.
+          </p>
+          <div class="contact__actions">
+            <a class="btn btn--big magnetic" href="mailto:phil-asher@hotmail.co.uk?subject=Enquiry%20from%20philasher.co.uk">
+              <span>phil-asher@hotmail.co.uk</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+            </a>
+            <button class="btn btn--ghost copy-email" type="button" data-email="phil-asher@hotmail.co.uk"><span>Copy email</span></button>
+          </div>
+          <dl class="contact__facts mono">
+            <div><dt>Based</dt><dd>Lymm, Cheshire</dd></div>
+            <div><dt>Area</dt><dd>Cheshire · South Manchester</dd></div>
+            <div><dt>Work</dt><dd>Building · Joinery</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="mono">© <span class="year"></span> Phil Asher Building &amp; Joinery</span>
+      <a class="mono" href="#top">Back to the drawing board ↑</a>
+    </footer>
+
+    <!-- ───────────── Lightbox ───────────── -->
+    <dialog class="lightbox" aria-label="Project photo viewer">
+      <button class="lightbox__close" type="button" aria-label="Close">✕</button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">←</button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" alt="" />
+        <figcaption class="lightbox__caption">
+          <span class="lightbox__count mono"></span>
+          <strong class="lightbox__title"></strong>
+          <span class="lightbox__note"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">→</button>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
