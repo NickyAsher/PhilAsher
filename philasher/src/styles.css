@@ -904,40 +904,19 @@ button { font: inherit; color: inherit; }
    ========================================================================== */
 .nudge {
   position: fixed; left: 50%; bottom: 1.75rem; z-index: 95;
-  display: flex; align-items: center; gap: 0.9rem;
-  padding: 0.7rem 1.2rem 0.7rem 0.8rem;
-  border-radius: 999px;
-  background: rgba(247, 242, 232, 0.94); color: var(--ink);
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+  width: 52px; height: 52px; margin-left: -26px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(247, 242, 232, 0.94); color: var(--pencil);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(10px);
-  transform: translate(-50%, calc(100% + 2.5rem));
-  opacity: 0; visibility: hidden;
-  transition: transform 0.7s var(--ease-out), opacity 0.4s, visibility 0s 0.7s;
+  opacity: 0; visibility: hidden; transform: translateY(24px);
+  transition: transform 0.6s var(--ease-out), opacity 0.4s, visibility 0s 0.6s;
   pointer-events: none;
 }
-.nudge.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform 0.7s var(--ease-out), opacity 0.4s; }
-.nudge__mouse {
-  position: relative; flex: none;
-  width: 22px; height: 34px; border: 2px solid var(--ink); border-radius: 12px;
-}
-.nudge__mouse span {
-  position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px;
-  border-radius: 2px; background: var(--pencil);
-  animation: wheel 1.6s var(--ease-out) infinite;
-}
-@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
-.nudge__text { display: grid; line-height: 1.2; }
-.nudge__text strong { font-family: var(--f-display); font-size: 1.05rem; font-weight: 600; }
-.nudge__sub { color: var(--muted); font-size: 0.625rem; }
-.nudge__touch { display: none; }
-@media (hover: none) {
-  .nudge__desk { display: none; }
-  .nudge__touch { display: block; }
-  .nudge__mouse { border-radius: 50%; width: 28px; height: 28px; }
-  .nudge__mouse span { top: 14px; height: 2px; width: 2px; animation: none; }
-  .nudge__mouse::after { content: '↑'; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; animation: swipe 1.6s var(--ease-out) infinite; }
-}
-@keyframes swipe { from { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-6px); opacity: 0; } }
+.nudge.is-on { opacity: 1; visibility: visible; transform: none; transition: transform 0.6s var(--ease-out), opacity 0.4s; }
+.nudge svg { width: 24px; height: 24px; animation: nudgebob 1.6s var(--ease-out) infinite; }
+@keyframes nudgebob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 @media (max-width: 900px) {
   .hero__scroll { display: none; }
   .hero__knob { top: 24%; }
@@ -947,4 +926,3 @@ button { font: inherit; color: inherit; }
 /* nothing decorative (tilted batten, parallax-scaled photos) may widen the page on phones */
 html, body { overflow-x: clip; }
 .about__photo { overflow: hidden; }
-.nudge__text strong, .nudge__sub { white-space: nowrap; }
