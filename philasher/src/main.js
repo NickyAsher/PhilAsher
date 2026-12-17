@@ -622,10 +622,16 @@ function initNudge(wipe) {
   };
   const onScroll = () => window.scrollY > 30 && dismiss();
   window.addEventListener('scroll', onScroll, { passive: true });
-  wipe.onFirstTouch(dismiss);
-  const timer = setTimeout(() => {
+  const show = () => {
     if (!done && window.scrollY < 30) nudge.classList.add('is-on');
-  }, 3000);
+  };
+  // Playing with the slider doesn't tell people the page scrolls, so a drag
+  // brings the arrow up sooner rather than hiding it. Only scrolling dismisses it.
+  let timer = setTimeout(show, 3000);
+  wipe.onFirstTouch(() => {
+    clearTimeout(timer);
+    timer = setTimeout(show, 1200);
+  });
 }
 
 /* ==========================================================================
