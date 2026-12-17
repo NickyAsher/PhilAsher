@@ -10,6 +10,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
 import Lenis from 'lenis';
 import projects from './projects.json';
+import jobs from './jobs.json';
 import { createLightbox } from './lightbox.js';
 import { createHeroWipe } from './hero.js';
 import { initPlaneButtons } from './plane-button.js';
@@ -32,19 +33,30 @@ $('.year').textContent = new Date().getFullYear();
 const pad = (n) => String(n).padStart(3, '0');
 const bySlug = Object.fromEntries(projects.map((p, i) => [p.slug, { ...p, index: i }]));
 
-// Featured horizontal cards
+const jobBySlug = Object.fromEntries(jobs.map((j) => [j.slug, j]));
+const jobIndices = (slug) => projects.flatMap((p, i) => (p.job === slug ? [i] : []));
+const inGallery = projects.flatMap((p, i) => (p.gallery === false ? [] : [{ ...p, index: i }]));
+
+// Featured horizontal cards: a single photo, or "job:<slug>" for a whole job
 const track = $('.work__track');
-const featured = track.dataset.featured.split(',').map((s) => bySlug[s]);
+const featured = track.dataset.featured.split(',').map((key) => {
+  if (!key.startsWith('job:')) return { ...bySlug[key], open: [bySlug[key].index] };
+  const job = jobBySlug[key.slice(4)];
+  const open = jobIndices(job.slug);
+  return { ...projects[open[0]], index: open[0], title: job.title, note: job.note, open, count: open.length };
+});
+const featuredOrder = featured.map((f) => f.index);
 track.innerHTML =
   featured
     .map((p, i) => {
       const portrait = p.height > p.width;
       return `
-      <button class="card ${portrait ? 'card--portrait' : 'card--landscape'}" type="button" data-index="${p.index}" data-cursor="View" aria-label="View ${p.title}">
+      <button class="card ${portrait ? 'card--portrait' : 'card--landscape'}" type="button" data-card="${i}" data-cursor="View" aria-label="View ${p.title}${p.count ? `, ${p.count} photos` : ''}">
         <span class="card__media">
           <img src="${bestSrc(p, 1280)}" srcset="${srcset(p)}" sizes="(max-width: 900px) 82vw, 60vw"
                alt="${p.title}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" />
         </span>
+        ${p.count ? `<span class="card__count mono" aria-hidden="true"><i></i>${p.count} photos</span>` : ''}
         <span class="card__corner" aria-hidden="true"></span>
         <span class="card__meta">
           <span class="card__num mono">Proj. ${pad(i + 1)} · ${CATEGORY_LABEL[p.category]}</span>
@@ -55,17 +67,51 @@ track.innerHTML =
     })
     .join('') +
   `<a class="card card--end" href="#gallery" data-cursor="Open">
-     <span class="mono" style="color:var(--pencil)">${projects.length} jobs on file</span>
+     <span class="mono" style="color:var(--pencil)">${inGallery.length} photos on file</span>
      <strong>See the full<br/>job file →</strong>
    </a>`;
 
+// Repairs: each job as a before/after pair, equal heights
+$('.repairs__list').innerHTML = jobs
+  .filter((j) => projects.some((p) => p.job === j.slug && p.stage))
+  .map((j, n) => {
+    const pair = ['before', 'after'].map((stage) => {
+      const i = projects.findIndex((p) => p.job === j.slug && p.stage === stage);
+      return { ...projects[i], index: i };
+    });
+    const cols = pair.map((p) => `${(p.width / p.height).toFixed(3)}fr`).join(' ');
+    const ratios = pair.map((p) => p.width / p.height);
+    const split = ((ratios[0] / (ratios[0] + ratios[1])) * 100).toFixed(2);
+    return `
+    <article class="fix">
+      <div class="fix__text">
+        <span class="fix__num mono">Repair ${pad(n + 1)}</span>
+        <h3 class="fix__title">${j.title}</h3>
+        <p class="fix__note">${j.note}</p>
+      </div>
+      <div class="fix__pair" style="grid-template-columns:${cols};--split:${split}%">
+        ${pair
+          .map(
+            (p) => `
+        <button class="fix__photo fix__photo--${p.stage}" type="button" data-index="${p.index}" data-pair="${pair.map((q) => q.index).join(',')}" data-cursor="View" aria-label="View ${p.title}">
+          <img src="${bestSrc(p, 1280)}" srcset="${srcset(p)}" sizes="(max-width: 800px) 50vw, 35vw" alt="${p.title}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" style="background-image:url(${p.placeholder})" />
+          <span class="fix__stamp mono">${p.stage}</span>
+        </button>`
+          )
+          .join('')}
+        <span class="fix__arrow" aria-hidden="true">→</span>
+      </div>
+    </article>`;
+  })
+  .join('');
+
 // Gallery tiles
 const masonry = $('.masonry');
-masonry.innerHTML = projects
+masonry.innerHTML = inGallery
   .map(
-    (p, i) => `
+    (p) => `
     <li class="tile" data-category="${p.category}">
-      <button class="tile__btn" type="button" data-index="${i}" data-cursor="View" aria-label="View ${p.title}">
+      <button class="tile__btn" type="button" data-index="${p.index}" data-cursor="View" aria-label="View ${p.title}">
         <img src="${bestSrc(p, 640)}" srcset="${srcset(p)}" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
              alt="${p.title}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async"
              style="background-image:url(${p.placeholder})" />
@@ -81,7 +127,7 @@ masonry.innerHTML = projects
 // Filter counts
 $$('.filter').forEach((btn) => {
   const f = btn.dataset.filter;
-  btn.querySelector('sup').textContent = f === 'all' ? projects.length : projects.filter((p) => p.category === f).length;
+  btn.querySelector('sup').textContent = f === 'all' ? inGallery.length : inGallery.filter((p) => p.category === f).length;
 });
 
 // Marquee: duplicate content so it can travel
@@ -136,9 +182,17 @@ const lightbox = createLightbox($('.lightbox'), projects, {
 });
 
 track.addEventListener('click', (e) => {
-  const card = e.target.closest('.card[data-index]');
-  if (card) lightbox.open(Number(card.dataset.index), featured.map((p) => p.index));
+  const card = e.target.closest('.card[data-card]');
+  if (!card) return;
+  const f = featured[Number(card.dataset.card)];
+  // a job card steps through that job's photos; a single photo through the featured row
+  lightbox.open(f.index, f.count ? f.open : featuredOrder);
 });
+$('.repairs__list').addEventListener('click', (e) => {
+  const btn = e.target.closest('.fix__photo');
+  if (btn) lightbox.open(Number(btn.dataset.index), btn.dataset.pair.split(',').map(Number));
+});
+$('.award__frame').addEventListener('click', () => lightbox.open(bySlug['award-certificate'].index, [bySlug['award-certificate'].index]));
 masonry.addEventListener('click', (e) => {
   const btn = e.target.closest('.tile__btn');
   if (!btn) return;
@@ -487,6 +541,18 @@ function initScroll() {
   );
 
   /* ── 04 Work: cards rise in; the carousel itself is driven by initCarousel() ── */
+  // Repairs: the before lands, then the after wipes in from the seam
+  $$('.fix').forEach((fix) => {
+    gsap
+      .timeline({ scrollTrigger: { trigger: fix, start: 'top 75%', once: true } })
+      .from($('.fix__text', fix), { opacity: 0, y: 30, duration: 0.7, ease: 'power3.out' })
+      .from($('.fix__photo--before', fix), { opacity: 0, y: 40, duration: 0.8, ease: 'power3.out' }, 0.1)
+      .from($('.fix__arrow', fix), { scale: 0, rotation: -90, duration: 0.5, ease: 'back.out(2)' }, 0.55)
+      .from($('.fix__photo--after', fix), { clipPath: 'inset(0% 100% 0% 0%)', duration: 1, ease: 'power3.inOut' }, 0.7)
+      .from($$('.fix__stamp', fix), { scale: 1.8, opacity: 0, duration: 0.35, stagger: 0.5, ease: 'back.out(3)' }, 0.5);
+  });
+  gsap.from('.award', { opacity: 0, y: 40, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.award', start: 'top 80%', once: true } });
+
   gsap.from('.work .card', {
     opacity: 0,
     y: 60,

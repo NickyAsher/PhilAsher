@@ -1,5 +1,268 @@
 [
   {
+    "slug": "kitchen-dining",
+    "title": "Kitchen & dining room",
+    "category": "kitchens",
+    "note": "Painted in-frame units, an island and a dresser run under a new oak beam.",
+    "job": "farmhouse-kitchen",
+    "jobTitle": "Kitchen, larder & dining room",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoYABIAPu1ur1IppiQiqAgBMB2JQBOmXEVCBClcTTCziRuWWUggOjDdcDwQAAD+iLgISfyZLWKLv5GEZo8iJD95QU36c/TMDXgrW9N5HwJSjL6bysxMfck8uazj4GWn2kXZFxbumAilFMBZujLTzN/+3la1jW2/6KZ2Vn9iWHqhKh0JzNIbDVhZ9eTq8xVb4ex9bedSu7Ut6pPlJO/VgTwDfSZFpskx+EIlQcDnH02Je0pgngpFsoTQAAA="
+  },
+  {
+    "slug": "kitchen-island-oak",
+    "title": "Island with oak block",
+    "category": "kitchens",
+    "note": "Freestanding island with a raised oak chopping block, slatted oak shelves and basket drawers.",
+    "job": "farmhouse-kitchen",
+    "jobTitle": "Kitchen, larder & dining room",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoYABIAPu1srFEppiQiqAqpMB2JQBWAAieiXDWsPPLqbY5yc0qkNzaHLtR0D9AA4ZBMyK9CbAIYnq+imXF0qjw2qw32tLh/krcJjNAof9ql1sT8lrLMqSf4+D+mYztTQF95KB2ZpARXs+iqfzT3WCO9EQ5arRq0CtnUePChs11nWs+kJe5qcPVvfWa856ciWks/uiMeiUKDX81PSpyVWCmSTpQOcTAAAAA="
+  },
+  {
+    "slug": "kitchen-larder",
+    "title": "Larder cupboards",
+    "category": "joinery",
+    "note": "Oak-lined larders with dovetailed, lettered drawers and spice racks in the doors.",
+    "job": "farmhouse-kitchen",
+    "jobTitle": "Kitchen, larder & dining room",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBACdASoYABIAPu1qrVCppaQiqAqpMB2JQArnF4ADBGLfQiaEH+JjG5wKKOK0AAD6S7dzulFubJmnawMOGpkjWZhoDdO+zXulor8zmW12az1aaz4nZkQ09npbxGZvfT05kfJH/QGIr97YSrCEkqbEEsoI93pTEkR6K+5tbOoZA/TD9khQbuo4mwIjsJ4eB3PG7jE945d4APpa0B9gtKh0QDcM+6SQGFphewdMJN8AAAAA"
+  },
+  {
+    "slug": "kitchen-dresser",
+    "title": "Painted dresser",
+    "category": "joinery",
+    "note": "A built-in dresser set against the exposed brick, with a stone worktop.",
+    "job": "farmhouse-kitchen",
+    "jobTitle": "Kitchen, larder & dining room",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASoYABIAPu1sqlEppaOiqAqpMB2JQBOmUAA0NXOfdYO5i2tL+fW78NbWXNW0cJAA+2y2bU1eXbb+7GhSVS09p4Qk++x+hXGOoPTfU7wqoQKFMl4OVBtq2K/K8M45zAD35d5ETCoHNNQMHvuKSgKfg0ZX5lwI3+d9OMBXHVf8xJL2NjE9vk00hBQZ0fRYE+PPlCqGAAAA"
+  },
+  {
+    "slug": "kitchen-drinks-cabinet",
+    "title": "Drinks cabinet",
+    "category": "joinery",
+    "note": "Bi-fold doors open onto lit glass shelves, a glass rack and a mirrored back.",
+    "job": "farmhouse-kitchen",
+    "jobTitle": "Kitchen, larder & dining room",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoYABIAPu1osFAppaUiqAqpMB2JQBOmUHmkgvnSo5tJjZtPiJE/1lHnhxO4uzTQAAD+4wJHiE/5Tmc7l2UHBd56hxw30k4ZbJljZt0dE3sA3F1Tv7fYY3DJTHLxWC0xAzWKELdLJ1tGDu5bHytho9+ZFj8ONEzy4l2O2ukthkhkkfQzORTPXtiZ2N+W5ifwqBjGS8G+FkDK0XT19N/U5ejQAAA="
+  },
+  {
+    "slug": "kitchen-oak-beam",
+    "title": "Oak beam",
+    "category": "joinery",
+    "note": "A solid oak beam across the vaulted ceiling, doubling as a display shelf.",
+    "job": "farmhouse-kitchen",
+    "jobTitle": "Kitchen, larder & dining room",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBACdASoYABIAPu1ur1IppiQiqAgBMB2JQBdmbJDAAR2f/hSMgTxVYjQnLK9wQnAA9yb9+NDQJbN4rFNWOPJC1CA8RtoSHO9Y8ZarjInpReZRwwteaniB/UwTiCxocdPJUvp16TQMk7HQoGL9wkluw/v8ehZ3Wmy8GhXV4XpdVTfFN5WUAnsIInd5KfOVeel3KkCS2qTMZD7YY+EJf5hP76e+YXKwWpQAAA=="
+  },
+  {
+    "slug": "kitchen-mouse-plinth",
+    "title": "Mouse hole plinth",
+    "category": "joinery",
+    "note": "A carved mouse peeking out of the kitchen plinth. There's another on the skirting.",
+    "job": "farmhouse-kitchen",
+    "jobTitle": "Kitchen, larder & dining room",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoYABIAPuVgpE2pJaMiMAwBIByJYwCw7BHsWX6OLrNq7ZSlWKvqQlhvQAD+gcHZTc9dEOBkIhYu3OdeMmlrORFaaNGIJUm8b+m421DbbAMNLzG2eJzDPmaSgN5nsIPOIOI1/wm76M/MUJ+ElkhyBgAA"
+  },
+  {
+    "slug": "kitchen-mouse",
+    "title": "The mouse",
+    "category": "joinery",
+    "note": "A lettered plinth and a carved wooden mouse. The kind of detail that makes a kitchen.",
+    "job": "farmhouse-kitchen",
+    "jobTitle": "Kitchen, larder & dining room",
+    "width": 994,
+    "height": 1204,
+    "widths": [
+      640,
+      994
+    ],
+    "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoYAB0APu1gq1AppKOisBgIATAdiWMAuzMvyOxzUIY264FQrqDYmejAAME/tdr6jM7RV6ZZrQgMTVST7men47n77/5sDkDnUcTdWOSuTNFv4Svti9xaKEEP6MnEmel5pVvKVZDvfTufI3+JQZH0U3hVEq3GXAFq2wSKlAf22ufoAvh6AmpRJpSZt0QAAA=="
+  },
+  {
+    "slug": "orangery-outside",
+    "title": "Oak orangery",
+    "category": "building",
+    "note": "Oak frame and glazing on a reclaimed brick plinth with stone sills, tied into the house.",
+    "job": "orangery",
+    "jobTitle": "Oak orangery",
+    "width": 1092,
+    "height": 476,
+    "widths": [
+      640,
+      1092
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQBACdASoYAAoAPu1iqU2ppaQiMAgBMB2JagCdMoRwAdCg1rDROPTzUwMdmnxkAAD9+99xvQun+a7gBKednJN/qeT9gva0wlQJtUshGjmNvPhTR6vvSg7fS9hyrqXEm0vaN6JuezlKc/+zSGTPRg7AqWrtnyfbCpykibORp9I2G6eRLRKcPUrcDMqchpyZAYxlIgAA"
+  },
+  {
+    "slug": "orangery-inside",
+    "title": "Orangery, inside",
+    "category": "joinery",
+    "note": "Vaulted oak trusses and a run of oak windows on three sides.",
+    "job": "orangery",
+    "jobTitle": "Oak orangery",
+    "width": 900,
+    "height": 588,
+    "widths": [
+      640,
+      900
+    ],
+    "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgZYJz4UuIMVFby2/XorGAAP6Jon1o08j3Uly6mFpwIvS2nJV3BQA5bjqT2lEEicCRMHxj5VMyFm9GX+ohyGwCKqEB+SP3J/Wh/53a/WJRCQpf8fggjTWVIcOMjfXnSbG1YGt7c+Ov0t/seXl868VuDblNOKE4q+d7pcqqOl+I99RHDSwFwAA="
+  },
+  {
+    "slug": "garden-wall",
+    "title": "Reclaimed brick garden wall",
+    "category": "outdoor",
+    "note": "Reclaimed brick with blue-brick coping, piers and a sandstone step.",
+    "width": 1647,
+    "height": 955,
+    "widths": [
+      640,
+      1280,
+      1647
+    ],
+    "placeholder": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASoYAA4APu1kqU2ppaOiMAgBMB2JYgCdMoR3ACUWf9PwgyZY3g8H+wAA4DYXKPvUFJZTMk8Yhy92DvEBk9mNpFlUrjzT9gIDhGcFohDCExfaKq9ft/iBSuBT6VX1oapuytfeCjL9KaTtBRi9BpTY1KOk00frnhAA"
+  },
+  {
+    "slug": "sage-kitchen",
+    "title": "Sage shaker kitchen",
+    "category": "kitchens",
+    "note": "Painted shaker units with a plinth and cornice, quartz worktops and a range cooker.",
+    "width": 1240,
+    "height": 1200,
+    "widths": [
+      640,
+      1240
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADQBACdASoYABcAPu1ur1IppiQiqAgBMB2JZwDKABBRq1Xv5k55Bnx4C+E0musgAAD9KagVjvALfxiULdeA8KT4N9siezm6rPttRdA/bf7OGXysL4Xz+QBzEiunOF1YWiTFTUSituooeL579HhOQPQyHOWX4oysGnhGfy82tmQvJ6NJ5/nPcqx9n0+RqRoSim8WHm3OjeT4MLEV4SkCqqm3RUBP701qF/LcuTFSwggAAA=="
+  },
+  {
+    "slug": "oak-porch",
+    "title": "Oak porch",
+    "category": "joinery",
+    "note": "An oak porch with curved braces and a slate roof, on a reclaimed brick cottage.",
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      1280,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASoYABIAPu1sq1EppaOiqAqpMB2JYwC+SBE2VH+tMWFErJGU7A3Dbg6vRNaoAOJ9f+YQQ5soZUmh8VT5Zruk72h6SfQPMGTol4+la4CnWajukUJfh09+wm7SE3vTzPwKaYKCFpv1RUoNWaDaC0tOQAw6DlEtb4JKydGoFrG8O21u4h9izRAE856C8DOz9GSYe1yOhFaptpAJjxqNZhJw3PNqXUAAAA=="
+  },
+  {
+    "slug": "timber-gable-before",
+    "title": "Timber gable: before",
+    "category": "repairs",
+    "note": "Peeling, rotten timbers and failed lead flashing where the gable meets the roof.",
+    "job": "gable-repair",
+    "jobTitle": "Timber-framed gable",
+    "stage": "before",
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      640,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAAAwBgCdASoYACAAPu1kqU2ppaQiMAgBMB2JYwCsAy+IbAvoyDyIm+YJVXg8kWY9bsFpwxyDfTWOPOYAAP7HcT28Wg2Exgtp3MuSmNaecZ6/yJ25T1h2i/KOQn8U0bqbWjFjEAQfiZe6yTJrxztq+paJumlr9/C9euqzPlBRmupuzqi0jBCBiSCSz/Bx62lkz8E8A0kiPwAk2sWqQ6VBrUDpp1Q//Vdf2ojDBsXZr4T+IDrAQsXy2U8SBfnbTUWf5NEQeD8jaVOFSryXYMThcZWSKwngcGzzvfTOu0mWO6hoWLmcOUV3sgMs3+qRexjCaQ2IQSvhkUkQAA=="
+  },
+  {
+    "slug": "timber-gable",
+    "title": "Timber gable: after",
+    "category": "repairs",
+    "note": "New timbers, new lead flashing and fresh black-and-white paint.",
+    "job": "gable-repair",
+    "jobTitle": "Timber-framed gable",
+    "stage": "after",
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      640,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAABQBgCdASoYACAAPuVgpU2pJaOiMAwBIByJaACdMsv0AOOMTKmir4IEiPewUoANgTraGNUT+odCTRh1gAD8XUvRCvJZxre0x8eKomENO3qNzxGVMJOd3piBnl4Rot/I8s9rLCvqeXenj/fx281qIf2byAlz170ujKv7RuX37VovxXGWZQHHVXEoKJTqyPdH6lYztAFJfM3QjciKWB/kpf9oLHrB4FaYh8m0hbRlVpNdFcuqm2vaN90rl/4uBb8iX2Ozsl5sIZQ3wTY/S+qZlZ7l5AUPFy8sFLG6K6/ELWh0pr7BS2Fv4CJ0bZfJMWpqcWvkzq/GMAAAAA=="
+  },
+  {
+    "slug": "bay-sill-before",
+    "title": "Bay window sill: before",
+    "category": "repairs",
+    "note": "Rotten sill and frame bottoms cut out, ready for new timber.",
+    "job": "bay-repair",
+    "jobTitle": "Bay window sill",
+    "stage": "before",
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      1280,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBQCdASoYABIAPu1srFEppaQiqAqpMB2JZwDJEAt42yxGJTYXhNjJKiESIAPoUDNXxewA4mtmm8fvb73+XhdWyRqAmoAapkWacIKqXJeqe1zpISFrJuBDh/Lu24yUJFQ/pZTbaEUJGr2tKoCaWqUbeWBVEsEYBI9Ql7QDQDPskXqlrk/vToj4EvwcpkRSGw7cTYdWCDcZ06+w/tK8ymjLBFtcL75h3JkCNZfLigGd272urUlfkIPaOrsTZOAsmCAFDRIeLAA="
+  },
+  {
+    "slug": "bay-sill-after",
+    "title": "Bay window sill: after",
+    "category": "repairs",
+    "note": "A new sill and repaired sash frames, sealed and painted.",
+    "job": "bay-repair",
+    "jobTitle": "Bay window sill",
+    "stage": "after",
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      640,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAADwBQCdASoYACAAPu1iqE2ppaOiMAgBMB2JZwDMWd2viQXWIUFqgq9lJ/wlEePkQ4FZCGa6XkGVMAD+tQb4n8wJHKYbvg9L2SBCagt40YvmFjaf70zhBWUtqn2xfBiZwhVIpOBAcBcYtuiWpTjZOB6Wvbtv3a76ZbM+M+J/WbNqeuSVg6cedfHbQkAYRkklt1gvhKJu3+OErmOSwFOEq8aTjLP+dj5WJ6O93DIljPttuhCKLdPZxnFaKa/kdUZ3J3mh95Sr5x8MLTZRYYFDVi1vYNCMULwnVUCeGFFdNSA6tIm+sjZrvaEOG0IuJWUfYwT5m+F0SDb9tzcaNYsfkf3T3UJEHfUiFbMBi5hLy7LO6eQA"
+  },
+  {
     "slug": "pizza-oven",
     "title": "Brick pizza oven & outdoor kitchen",
     "category": "outdoor",
@@ -139,6 +402,8 @@
     "title": "Cobbled driveway & gate",
     "category": "building",
     "note": "Tumbled setts, reclaimed brick piers and a five-bar gate.",
+    "job": "cobbled-drive",
+    "jobTitle": "Cobbled driveway & gates",
     "width": 2016,
     "height": 1512,
     "widths": [
@@ -146,13 +411,15 @@
       1280,
       1920
     ],
-    "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoYABIAPu1sqlGppaOiqAqpMB2JZQC/OBEc+dKXH+XRcR14rQ8QkxqM44AA/tDjKooH7V8lGGhzHFCUFDtchPE3ToFR3CSv+lgCfbim4HCHZ2zAjhyDmBnqw0t6r2dcNxvxM2dfGiHQNWboM+Os+4Z3ZpwIfGImpctQ46Vi9qsNDA2MVMhOgbiy1l+yxdMAbhsmIpyYignK4VAA"
+    "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwBACdASoYABIAPu1ur1IppiQiqAgBMB2JZQDE2BEdFXX2KINupFqwcT+OTFBeKAAA/tDjKooH7V46s9zPwmFLHWxI126RoK7U7YGcfvrAAnGfzSLrlXTToF2b0zUQ3HXnAbV9+t/YpAFSrQ0/bwEqnlrziH2uZQIiCSyH1Le+lAuEA0aoLWP3FvWjPfU+8VXu5FRXApmbWqJqGxBwDFLWf6RHBgAA"
   },
   {
     "slug": "driveway-entrance",
     "title": "Driveway entrance",
     "category": "building",
     "note": "Brick piers and a curved apron of setts out to the lane.",
+    "job": "cobbled-drive",
+    "jobTitle": "Cobbled driveway & gates",
     "width": 2048,
     "height": 1529,
     "widths": [
@@ -160,7 +427,23 @@
       1280,
       1920
     ],
-    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABIAPu1qrlCppaQiqAqpMB2JZQDGQBBKbOLGCzGicjokAAD+8dKnzA4+cO509L467xtdpRD5dspWpohUzturaRLntya0MxZ8SYYg7r90El+nPLoeMlyLpeEUzkl97tV00VGfjoupXY+PmBIyHfp80OeuiQeVki47dv139octaKAA"
+    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoYABIAPu1qrlCppaQiqAqpMB2JZQAALEQ3p2WnQ/JO8R7t5LMAAP7x0qfMDj5w7nT0vjrvG12lEPl2ylamiFTO26tpEue3JqiFhMRF1Tzs6OiYN9LZdsCRhZ6gSR4NtqRkRXlatpZWd31xrwvUDDz+YLIbodR5Yq6RZhajIm6gXHAA"
+  },
+  {
+    "slug": "driveway-garage",
+    "title": "Driveway & garage",
+    "category": "building",
+    "note": "Reclaimed setts run up to the garage and round to the patio, with a sandstone apron.",
+    "job": "cobbled-drive",
+    "jobTitle": "Cobbled driveway & gates",
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      1280,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASoYABIAPu1or1AppaSiqAqpMB2JZwDIXA6xnXkePA8zxK2+Q3xNPLKq53SAwAD11tuIrlSZsbaniY6D+bJcBCtZs6HxFFlX5zcuHpO8q7YBbELq6u/0okX/Vc86nrw1HSYM2KZXNJ04GXEAKtXY3XhmfR52S1UUfAv+1W12IBAAAA=="
   },
   {
     "slug": "extension",
@@ -272,5 +555,19 @@
       1152
     ],
     "placeholder": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABwBgCdASoYACsAPu1ysFOppqQipWgBMB2JZQDE2FDCdAD9K60kAmmLJKfe/Y1Eo6nB9l+mv1xbm6EXuQAA/owg43dIthfuEJ9HZFHooDGBW1zrfGKbd0mNeZ1lKiBGJHcrDtJ/9u87ghSgB/Y3Yp6PpDu0Gn0MDLmHHKpTtrqhho/blBdOjaHgarHBoe2DSB0jb4O5wo2rJRcKvQk9bQBqWUEUkPG9MAGUVZdSlRAQDlYTffYT+xyE+WEibIr2EVxBHbpcaYwAAA=="
+  },
+  {
+    "slug": "award-certificate",
+    "title": "LABC Built in Quality Award 2009",
+    "category": "award",
+    "note": "Best Domestic Extension. Awarded by Warrington, Cheshire West and Chester, and Cheshire East councils.",
+    "gallery": false,
+    "width": 1214,
+    "height": 1600,
+    "widths": [
+      640,
+      1214
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBQCdASoYACAAPu1kqU4ppaOiMAgBMB2JZQC9WCHfUaSvq7vMc4DrCHpBqu+4OgCAAPqcsZIpjLq5sF/p8ScB5oqm5R1boNmefEMxWxA1cyGs170e0PIGkqz5C2CLlI2Pdgojpx/Bo32L8HPiUcBntUeMrnFFBRxfnajCHiHzYCNh2mK2yivUF2EBAHxE7cjZW+ohZzfOmKhAAAA="
   }
 ]
