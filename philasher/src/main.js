@@ -458,8 +458,8 @@ function initScroll() {
       scrollTrigger: {
         trigger: '.hero',
         start: 'top top',
-        end: '+=140%',
-        scrub: 0.7,
+        end: '+=70%',
+        scrub: 0.5,
         pin: true,
         onUpdate: (self) => heroWipe.fromScroll(self.progress),
       },
