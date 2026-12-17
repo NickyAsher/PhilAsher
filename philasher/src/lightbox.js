@@ -26,7 +26,7 @@ export function createLightbox(dialog, projects, { onOpen, onClose } = {}) {
       img.height = p.height;
       title.textContent = p.title;
       note.textContent = p.note;
-      count.textContent = `${String(pos + 1).padStart(2, '0')} / ${String(order.length).padStart(2, '0')} · ${CATEGORY_LABEL[p.category]}`;
+      count.textContent = `${String(pos + 1).padStart(2, '0')} / ${String(order.length).padStart(2, '0')} · ${p.jobTitle ?? CATEGORY_LABEL[p.category]}`;
     };
     if (reduced || dir === 0) return swap();
     gsap.to(img, {

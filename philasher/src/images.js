@@ -3,6 +3,8 @@ export const CATEGORY_LABEL = {
   joinery: 'Joinery',
   building: 'Building',
   outdoor: 'Outdoor',
+  repairs: 'Repairs',
+  award: 'Award',
 };
 
 const url = (p, w) => `/img/${p.slug}-${w}.webp`;
