@@ -926,3 +926,98 @@ button { font: inherit; color: inherit; }
 /* nothing decorative (tilted batten, parallax-scaled photos) may widen the page on phones */
 html, body { overflow-x: clip; }
 .about__photo { overflow: hidden; }
+
+/* ==========================================================================
+   Enquiry form: builds a mailto with subject + body
+   ========================================================================== */
+.contact__grid { display: grid; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+@media (min-width: 1000px) { .contact__grid { grid-template-columns: 1fr minmax(0, 34rem); } }
+.contact__intro .contact__facts { margin-top: 3rem; }
+
+.enquiry {
+  display: grid; gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid rgba(241, 233, 218, 0.14);
+  border-radius: 6px;
+  background: rgba(241, 233, 218, 0.035);
+}
+.enquiry__jobs { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.enquiry__jobs legend, .field__label { color: var(--pencil); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.field__label em { color: var(--muted-light); font-style: normal; text-transform: none; letter-spacing: 0; }
+.enquiry__jobs label { position: relative; cursor: pointer; }
+.enquiry__jobs input { position: absolute; opacity: 0; pointer-events: none; }
+.enquiry__jobs span {
+  display: inline-block; padding: 0.5rem 0.95rem; border-radius: 999px;
+  border: 1px solid rgba(241, 233, 218, 0.25); color: var(--sawdust); font-size: 0.9rem;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.enquiry__jobs label:hover span { border-color: var(--sawdust); }
+.enquiry__jobs input:checked + span { background: var(--sawdust); color: var(--ink); border-color: var(--sawdust); }
+.enquiry__jobs input:focus-visible + span { outline: 2px solid var(--pencil); outline-offset: 2px; }
+
+.enquiry__row { display: grid; gap: 1.25rem; }
+@media (min-width: 560px) { .enquiry__row { grid-template-columns: 1fr 1fr; } }
+.field { display: grid; }
+.field input, .field textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--sawdust);
+  background: transparent; border: 0; border-bottom: 1px solid rgba(241, 233, 218, 0.3);
+  padding: 0.4rem 0 0.6rem; border-radius: 0; resize: vertical;
+  transition: border-color 0.25s;
+}
+.field textarea { min-height: 6.5rem; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: rgba(241, 233, 218, 0.35); }
+.field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--pencil); }
+.field.is-invalid input, .field.is-invalid textarea { border-bottom-color: var(--pencil); }
+.field.is-invalid .field__label::after { content: ' · needed'; color: var(--sawdust); }
+
+.enquiry__foot { display: grid; gap: 1rem; margin-top: 0.5rem; }
+.enquiry__foot .btn { justify-self: start; }
+.enquiry__note { margin: 0; color: var(--muted-light); font-size: 0.875rem; }
+.enquiry__note a { color: var(--sawdust); }
+.enquiry__note .copy-email {
+  font: inherit; color: var(--pencil); background: none; border: 0; padding: 0 0.2rem; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* ---------- Planed-timber button ---------- */
+.btn--plane {
+  --bg: transparent;
+  overflow: visible;
+  border-radius: 4px;
+  padding: 1.15rem 1.9rem 1.05rem;
+  color: #2b1a10;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.1)),
+    url('/textures/wood.svg') 0 30% / 700px auto,
+    var(--oak-light);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -3px 0 rgba(90, 55, 30, 0.35), 0 10px 26px -10px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 0 rgba(255, 240, 220, 0.35);
+}
+.btn--plane::before { display: none; }
+.btn--plane:hover { color: #2b1a10; }
+.btn--plane:focus-visible { outline: 2px solid var(--pencil); outline-offset: 4px; }
+.plane__rough {
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background:
+    repeating-linear-gradient(100deg, rgba(40, 22, 10, 0.22) 0 2px, transparent 2px 13px),
+    repeating-linear-gradient(80deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 7px),
+    linear-gradient(rgba(70, 48, 30, 0.35), rgba(70, 48, 30, 0.35)),
+    url('/textures/wood.svg') 0 30% / 700px auto,
+    #a8794b;
+  clip-path: inset(-1px -1px -1px 0%);
+  pointer-events: none;
+}
+.plane__tool {
+  position: absolute; left: 0; top: -26px; z-index: 2;
+  width: 64px; height: 30px;
+  opacity: 0; pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+  transform-origin: 50% 100%;
+}
+.plane__tool svg, .plane__shaving svg { display: block; width: 100%; height: 100%; }
+.plane__shaving {
+  position: absolute; left: 0; top: 0; z-index: 3;
+  color: #e9c595; pointer-events: none;
+}
+@media (hover: none) { .btn--plane:hover svg { transform: none; } }
+.btn--plane .plane__tool svg, .btn--plane .plane__shaving svg { width: 100%; height: 100%; transform: none; transition: none; }
